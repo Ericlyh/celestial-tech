@@ -468,6 +468,22 @@ export default function BlogPage() {
           readTime: 7,
           publishedAt: '2026-11-17T00:00:00Z',
         },
+        {
+          id: '18',
+          title: 'The App You Installed Yourself: HK$3.58 Billion in Investment Fraud and a 45-Minute Defence for Hong Kong Households',
+          titleZh: '你自己安裝的那個 App：2025 年香港投資詐騙 35.8 億與 45 分鐘家庭防線',
+          slug: 'investment-fraud-fake-app-hk-individual-2026',
+          excerpt:
+            'Online investment fraud cost Hong Kong HK$3.58 billion across 5,135 cases in 2025, an average of HK$700,000 lost per case, and one third of that money went into virtual assets. Many victims installed the fraud app themselves. Here is the 45-minute defence.',
+          excerptZh:
+            '2025 年香港網上投資詐騙共 5,135 宗，損失 35.8 億元，平均每宗 70 萬元，三分之一的損失更涉及虛擬資產。許多受害人其實是自己親手安裝了假投資 App 才把錢轉走。以下是 45 分鐘的家庭防線。',
+          category: 'Cybersecurity',
+          authorZh: 'Celestial Tech 團隊',
+          coverImage: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=80',
+          author: 'Celestial Tech Team',
+          readTime: 8,
+          publishedAt: '2026-11-23T00:00:00Z',
+        },
       ] as Post[]).sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
       ),

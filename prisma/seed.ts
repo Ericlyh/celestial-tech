@@ -1287,6 +1287,23 @@ LLM 大幅加速攻擊的偵察階段。攻擊者可要求模型枚舉 LinkedIn 
     published: true,
     sourceName: 'Editorial',
   },
+  {
+    slug: 'investment-fraud-fake-app-hk-individual-2026',
+    title: 'The App You Installed Yourself: HK$3.58 Billion in Investment Fraud and a 45-Minute Defence for Hong Kong Households',
+    titleZh: '你自己安裝的那個 App：2025 年香港投資詐騙 35.8 億與 45 分鐘家庭防線',
+    excerpt:
+      'Online investment fraud cost Hong Kong HK$3.58 billion across 5,135 cases in 2025, an average of HK$700,000 lost per case, and one third of that money went into virtual assets. Many victims installed the fraud app themselves. Here is the 45-minute defence.',
+    excerptZh:
+      '2025 年香港網上投資詐騙共 5,135 宗，損失 35.8 億元，平均每宗 70 萬元，三分之一的損失更涉及虛擬資產。許多受害人其實是自己親手安裝了假投資 App 才把錢轉走。以下是 45 分鐘的家庭防線。',
+    content: 'Editorial — see /blog/investment-fraud-fake-app-hk-individual-2026 for the published post. The MDX body is in app/blog/[slug]/page.tsx STATIC_POSTS for the live page; this row keeps the DB-side title/excerpt/category in sync so future cross-posting or index rebuilds (e.g. a future Supabase swap) do not lose the metadata.',
+    category: 'Cybersecurity',
+    coverImage: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=80',
+    author: 'Celestial Tech Team',
+    authorZh: 'Celestial Tech 團隊',
+    readTime: 8,
+    published: true,
+    sourceName: 'Editorial',
+  },
 ]
 
 async function main() {
