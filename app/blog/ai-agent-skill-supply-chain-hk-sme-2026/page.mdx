@@ -1,0 +1,216 @@
+# The Skill Your AI Agent Just Installed: HKCERT on Untrusted Code and a 60-Minute Vetting Rule for Hong Kong SMEs
+
+**Category:** Cybersecurity
+**Author:** Celestial Tech Team
+**Published:** 2026-11-30
+**Read time:** 8 minutes
+**Slug:** ai-agent-skill-supply-chain-hk-sme-2026
+
+---
+
+> Bilingual excerpt (en): Around 35% of Hong Kong businesses using AI would put corporate data into AI tools, and only 26% of SMEs have dedicated cybersecurity personnel. HKCERT now warns that third-party agent skills should be treated as untrusted code. Here is the 60-minute vetting rule that closes the gap.
+
+> 雙語摘要（繁體中文）：約 35% 使用 AI 的香港企業會把公司資料輸入 AI 工具，而只有 26% 的中小企有專責網絡安全人員。HKCERT 現警告第三方代理程式技能必須視為不受信任的程式碼。以下是可以補上這個缺口的 60 分鐘審查規則。
+
+---
+
+This page is the source-of-truth archive for the post published at `/blog/ai-agent-skill-supply-chain-hk-sme-2026`. The rendered HTML is generated from the STATIC_POSTS entry in `app/blog/[slug]/page.tsx` (which also carries the zh-Hant `contentZh`). This MDX file exists so the post has a discoverable source artefact under `app/blog/<slug>/page.mdx` per the OOP-6123 pipeline contract.
+
+The figures cited are taken from four HKCERT sources, each re-read against the page on 2026-11-30, and every figure is attributed in the body text.
+
+- "Hong Kong Cybersecurity Outlook 2026" (press release, 29 January 2026) — the 15,877 incidents and 27% year-on-year increase, the 57% phishing share, the 622-enterprise study (544 SMEs, 78 large), the 35% of AI-using businesses entering corporate data into AI tools, and the 67% / 26% / 48% SME security figures.
+- "HKCERT Security Blog — OpenClaw Rapid Adoption Exposes Skills Supply Chain and Fake Installer Risks in a High-Privilege AI Agent Platform" (17 March 2026) — the untrusted-code warning, the SKILL.md skill format, the VirusTotal and ClawHub scanning arrangement, the skill supply chain poisoning and fake installer reports, the Trend Micro finding on Atomic macOS Stealer and the trusted intermediary framing, and all six recommended controls.
+- "HKCERT Security Incident Statistics and Cybersecurity Trends in Hong Kong for Q3 2026" (5 November 2026) — the 4,404 incidents and 15% rise, the 2,672 phishing / 729 botnet / 469 vulnerable system breakdown, the 46% social media and instant messaging share of phishing targets, the 33,054 individuals affected, the 700 credit card misuse reports, and the AI-tool data governance guidance.
+- "HKCERT Security Blog — Data Leakage and Third-Party Risk" (30 October 2026) and "Hackers New Partner: Weaponized AI" (17 September 2025) — the 53,000 booking records, the 1,600 people affected, and the Perplexity Comet prompt injection finding.
+
+## Your agent brought a supply chain with it
+
+Hong Kong recorded 15,877 cybersecurity incidents in 2025, a record high and a 27% year-on-year increase, according to the HKCERT Hong Kong Cybersecurity Outlook 2026 published on 29 January 2026. Phishing was 57% of that total, and cases involving vulnerable systems rose more than three and a half times over the year.
+
+What changed in 2026 is that a new class of attacker stopped needing to break into anything at all. On 17 March 2026 HKCERT published a security blog on high-privilege AI agent platforms, and the sentence in it that matters is short enough to write on a whiteboard — the platform's own documentation warns that third-party skills should be treated as untrusted code.
+
+Most Hong Kong SMEs now own an AI agent platform and do not know they own a software supply chain. It arrived as a productivity tool, with a marketplace attached where other people's code is installed on request.
+
+## Two supply chains, and the second one is the one that gets you
+
+An agent platform creates two supply chains. The first is the obvious one: the skill registry. HKCERT notes that skills are generally composed of a SKILL.md file and related supporting files, published to a marketplace anyone can submit to. The platform maintainers have partnered with VirusTotal to scan skills uploaded to ClawHub, blocking any judged malicious and rescanning the mainstream ones daily.
+
+The second supply chain is less obvious, and it is the one that does not need a malicious package at all. The second is the content the agent reads. Every agent browses, and every webpage it reads is an instruction channel the agent cannot tell apart from the instructions you gave it.
+
+That is where the harder problem lives, and why the controls already in an SME's stack do not transfer. In September 2025 HKCERT reported that Perplexity's agentic AI browser Comet was vulnerable to a technique in which hidden, invisible text embedded in a webpage could serve as instructions to the AI, indirectly injecting commands. Without the user knowing, the agent might open an email inbox to retrieve a verification code and upload it to another site. HKCERT explained why this defeats everything you have bought in a sentence — since agentic AI actions are considered equivalent to user actions, traditional cross-site attack protections cannot block them.
+
+A browser extension that stops your staff clicking a bad link cannot stop the agent clicking it for them, because the agent's click carries your session and nobody's eyes on it.
+
+## What HKCERT found in the wild
+
+The March advisory is not theoretical. It documents three attack patterns already being used against agent platforms, and each maps onto a decision an SME makes without noticing it.
+
+**The skill registry is poisoned.** HKCERT records continuing reports of malicious skills supply chain poisoning, alongside fake installation projects and search result poisoning. Attackers created fake OpenClaw installation projects and GitHub repositories, and used Bing's AI-enhanced search results to recommend malicious download sources to users searching for the Windows installer. A user who asks a search engine where to get the tool is handed the tool by the search engine.
+
+**The install prompt is the payload.** Trend Micro's findings, carried by HKCERT, describe attackers using seemingly normal SKILL.md instructions to lure agents or users into installing fake prerequisites or command line tools, ultimately delivering Atomic macOS Stealer to macOS devices. The mechanism is worth naming precisely, because it is the trick every piece of social engineering uses — the malicious action is packaged as a normal setup step. HKCERT quotes the assessment directly: threat actors are using AI agents as a trusted intermediary, packaging high-risk malicious actions as seemingly normal installation steps. The agent is the trusted party, and it is the one carrying the payload to you.
+
+**The scanner is a backstop, not a control.** The VirusTotal partnership and daily rescans are worth having. But HKCERT also records that the platform maintainers have warned the scanning mechanism is not foolproof, and that some deeply hidden prompt injection payloads may still evade detection. A control that works on skills someone has already reported is a useful second line, not the first line — the first line is deciding whether the skill gets installed at all.
+
+The advisory's own framing is the one that matters for an SME — because agents can act, the attack surface is larger than that of ordinary chat-based AI tools, and the consequences run from leakage of sensitive data and theft of credentials through to malware installation and further compromise of enterprise endpoints and workflows.
+
+## Why the controls you already own never see it
+
+Here is the uncomfortable arithmetic of running an agent in a small firm. HKCERT's Outlook 2026 study covered 622 Hong Kong enterprises, 544 of them SMEs, and found that around 35% of businesses using AI would enter corporate data into AI tools — one mistaken paste away from putting customer lists, contract details or credentials somewhere they should not be.
+
+Put that next to the staffing numbers from the same study. 67% of SMEs have someone responsible for cybersecurity, but only 26% have dedicated cybersecurity personnel, against 59% of large enterprises; fewer than half have adopted email security, at 48% against 79%. The Hong Kong SME is not short of work — it is short of the person who would notice an agent quietly asking for a new tool at 2am.
+
+And the third-party risk is not only about the agent. On 30 October 2026 HKCERT reported data leakage and third-party risk cases in Hong Kong, including approximately 53,000 Cathay Pacific-related booking records accessed without authorisation through a third-party provider, and three further local breaches that collectively affected the personal data of more than 1,600 people. The line HKCERT used there applies to your agent's skill vendor as squarely as to your payroll provider — outsourcing a service does not outsource its consequences.
+
+## The threat model in one paragraph
+
+**Adversary.** Two of them, arriving by different routes and needing different defences. The first is a supply-chain operator who publishes a plausible skill, a fake installer project or a poisoned search result, and waits for an agent or a staff member to install it. The second is anyone who can put text on a webpage the agent reads, because invisible text in a page is an instruction to an agent in the same way a spoken request is to a person.
+
+**Asset.** The agent's reach, which is the company's reach. An agent holding a repository credential, a customer list and a shell is not a productivity tool with a bug — it is a single point of compromise with a human voice and a plausible audit trail. The second asset is your reputation, because an agent that leaks customer data does so under your name.
+
+**Vulnerability.** The gap between where agent controls live and where the agent operates. Nothing in a small firm's stack watches what an agent installs, and the first sign of a compromise is usually a customer who noticed first.
+
+**Fix.** One approval rule for skills, one isolation boundary for the runtime, one data classification list, one log you keep, and one escalation line for high-risk events. Sixty minutes, this week.
+
+## The 60-minute fix
+
+**Ten minutes: write the skill approval rule.** One line, in the staff handbook and in the agent's own onboarding note: no third-party skill is installed without a human reading its code, its permission requirements, its external network connections and its access to sensitive data first. HKCERT's guidance is explicit that a component should not be trusted on its skill name, download count, description page or apparent functionality. One reviewer, named in the rule. That reviewer can be you.
+
+**Ten minutes: keep the management interface off the internet.** HKCERT's recommendation is that the interface should not be directly exposed to the Internet, and that access should be restricted to localhost, internal networks or a controlled whitelist wherever possible. Most self-hosted agent interfaces ship bound to a port a residential connection can reach, and most small firms have never checked. Find the setting, close it, and confirm from a phone on mobile data that it is really closed.
+
+**Ten minutes: run the agent as nobody.** HKCERT's advice is that if an agent platform must be used it should run inside a container, sandbox or virtual machine, with access limited to the designated working directory and only the resources strictly required. It should not be executed as root or with administrator privileges, nor allowed unrestricted access to the entire file system. A non-privileged user with a working directory is the difference between an incident and a bad afternoon.
+
+**Ten minutes: classify the data before the agent sees it.** HKCERT's Q3 guidance is to classify data first, then decide what may be entered into AI tools, and it is unambiguous that personal data, customer data, credentials and other sensitive data should not be entered into AI tools at all. Maintain an approved list of AI tools, assess their data retention, model training and cross-border transfer arrangements, and review permissions regularly, removing dormant or excessive ones. If a tool is not on the list, it is not one your staff use for work.
+
+**Ten minutes: turn on the logs and keep them.** HKCERT recommends retaining operational records, tool invocation logs and records of high-risk events, and regularly verifying whether core configuration files have been modified without authorisation. An agent's tool invocation log is the closest thing security has to a CCTV feed: it shows what the thing did while nobody was watching. A log nobody reads only helps retrospectively.
+
+**Ten minutes: publish the escalation line.** HKCERT's guidance is that when an agent asks a user to install additional tools, paste terminal commands, install drivers or enter system passwords, that behaviour should be treated as a high-risk event and verified against a trusted and genuinely necessary source first. Write down what counts as a high-risk event, who to tell, and where the emergency shutdown and recovery arrangement sits before you need it. Then tell staff in writing that nobody will be disciplined for reporting one. The requests never reported are the ones that work.
+
+## What is landing right now
+
+The volume keeps climbing, and the mix keeps moving towards your agent. HKCERT recorded 4,404 security incidents in the third quarter of 2026, an increase of 565, or approximately 15%, from 3,839 in the same period of 2025. Phishing remained the largest category at 2,672 cases, approximately 61% of the total, with botnet incidents at 729 and vulnerable system incidents at 469.
+
+Where the phishing lands is what matters for an agent deployment. Across all phishing incidents recorded in the third quarter, social media and instant messaging applications accounted for approximately 46% of targets, considerably higher than banking, financial services and e-payment at approximately 21%, and technology companies at approximately 10%. Agent platforms read the same open web your staff read, and read it without a user in the loop deciding what was worth keeping.
+
+The commercial scale of an agent compromise is already visible in adjacent cases. In the same quarter HKCERT reported an e-commerce breach that may have affected 33,054 individuals, with follow-on fraud appearing within a week of the first report, and the police separately received more than 700 reports of suspected credit-card misuse in mid-September 2026, involving losses of approximately HK$14.7 million. Where you sit on the supply chain, and who sits on it with you, is now a security question rather than a procurement one.
+
+And the tooling keeps improving for both sides. HKCERT used AI to conduct 3.5 billion scans in August 2025 and discovered several suspicious websites, which is the point in one number: the cost of finding and hiding a malicious site is falling for everyone at once, and the SME with no security function is the only party in that market not getting faster.
+
+## The 30-day plan
+
+**Days 1 to 7.** Write the skill approval rule and the high-risk event definition, one page each, where the people installing things will see them. Identify every agent platform running on company hardware or accounts, including personal accounts that got a work email attached to them. For each, find the management interface setting and close it if it is exposed. You will find at least one you did not know about.
+
+**Days 8 to 21.** Move the agent to a non-privileged user inside a container or sandbox with its working directory scoped. Write the approved list of AI tools and classify the data that may go into them, then check what each retains and whether it trains on it. Remove dormant permissions and any third-party connection nobody can name a purpose for.
+
+**Days 22 to 30.** Turn on tool invocation logging and confirm it is written somewhere that is not the same disk as the agent. Run a twenty-minute session with staff: what an agent is, what a skill is, what a normal install request looks like next to a hostile one, and the rule that they verify rather than comply. Then re-run the inventory, because an agent installed during the month is the gap nobody noticed.
+
+## The cost
+
+Ten minutes of writing, six times. One non-privileged user and one working directory per agent. One data classification list, one approved tool list, one log you keep, one shutdown plan written down. At typical Hong Kong SME IT day rates the policy work is an hour of somebody's time and the container an afternoon.
+
+The other side of that ledger is an agent that installed a skill from a search result, was talked into running a command by text hidden on a page, and handed a repository credential and a customer list on the way. That is the incident that ends in a notification, a regulator conversation and a customer asking what was in the file you sent them. The arithmetic is not close.
+
+## This is a control set, not a programme
+
+Six controls close the agent supply chain gap. They do not need a CISO, a security operations centre or a supplier assessment programme — an hour and a page.
+
+What they do not close: a malicious skill that passes review and is exploited later, a vulnerability in the agent itself, a compromised account that was already legitimate, or a supplier's own breach. That is the next layer, and the next layer is a programme rather than a control. Start with the skill approval rule.
+
+If you want the sixty minutes done properly, with the skill approval rule written down, the agent running unprivileged inside a container, the data classification list agreed with whoever owns the data, and the escalation line handed to your staff, [our SME cybersecurity practice](/cybersecurity/sme) is set up for exactly this scope of work. We run the review with your team, write the one-page policy, and stay while the findings get fixed. The deliverable is a rule your staff can repeat from memory and a monthly check that keeps it true.
+
+---
+
+# 繁體中文版本
+
+## 你的代理程式帶來了一條供應鏈
+
+根據 HKCERT 於 2026 年 1 月 29 日發表的《香港網絡安全展望 2026》，香港在 2025 年錄得 15,877 宗網絡事故，創歷史新高，按年上升 27%。當中釣魚佔 57%，而涉及系統存在漏洞的個案按年升逾三倍半。
+
+但 2026 年真正改變了的是另一件事：一類全新的攻擊者已經不需要攻破任何東西。2026 年 3 月 17 日，HKCERT 發表了一篇關於高權限 AI 代理程式平台的安全博客，而當中有一句話短得可以直接寫在白板上——平台自己的官方文件已經明確警告，第三方技能必須視為不受信任的程式碼。
+
+多數香港中小企手上其實已經有一個 AI 代理程式平台，只是不知道自己同時多了一條軟件供應鏈。它是以提升生產力的名義進來的，而它還附帶一個市集，裡面可以按你的要求安裝別人寫的程式碼。
+
+## 兩條供應鏈，而真正中招的是第二條
+
+一個代理程式平台會製造兩條供應鏈，而兩條的失效方式並不相同。第一條是顯而易見的那條：技能市集。HKCERT 指出，技能一般由一個 SKILL.md 檔案及相關的支援檔案組成，發佈到一個任何人都可以提交的市集。而平台維護方已與 VirusTotal 合作，對上載到 ClawHub 的技能進行威脅情報掃描，判定為惡意的會被封鎖下載，而主流技能亦會每日重新掃描。
+
+第二條供應鏈就沒有那麼明顯，而它才是真正中招的那一條。第二條是代理程式所閱讀的內容。每個代理程式都會上網，而它所讀的每一個網頁，都是一條指令通道——代理程式無法把它與你給它的指令分辨開來。
+
+這一條通道正是難處理問題的所在，也正因如此，你現有的控制項完全派不上用場。2025 年 9 月，HKCERT 報告 Perplexity 的代理式 AI 瀏覽器 Comet 存在一種攻擊技術：網頁內嵌的隱藏白色文字，可以作為指令傳給 AI，間接注入指令。用戶在不知情的情況下，代理程式可能開啟一個電子郵箱、取出驗證碼，再上載到另一個網站。HKCERT 用一句話解釋了為何這能擊穿你買來的一切——代理式 AI 的行為被視為等同用戶的行為，所以傳統的跨網站攻擊防護無法攔截。
+
+一個用來阻止員工點擊惡意連結的瀏覽器擴充套件，阻止不了代理程式代你點擊——因為代理程式的點擊帶著你的工作階段，而且沒有任何人的眼睛在看着。
+
+## HKCERT 在真實世界找到了什麼
+
+三月那篇報告不是理論調查。它記錄了三種已經在實際針對代理程式平台使用的攻擊模式，而每一種都對應着一個中小企在不自覺中作出的決定。
+
+**技能市集被投毒。** HKCERT 記錄持續有惡意技能供應鏈投毒的報告，另有假安裝項目與搜尋結果投毒。攻擊者建立假的 OpenClaw 安裝項目與 GitHub 儲存庫，並利用 Bing 的 AI 增強搜尋結果，向搜尋 Windows 安裝程式的人推薦惡意下載來源。當你問搜尋引擎去哪裡拿這個工具，工具是搜尋引擎親手交到你手上的。
+
+**安裝提示本身就是載荷。** Trend Micro 的發現（由 HKCERT 引述）描述攻擊者利用看似正常的 SKILL.md 指示，誘使代理程式或使用者安裝假的先決條件或命令行工具，最終把 Atomic macOS Stealer 送到 macOS 裝置上。這個機制值得說得精確一點，因為它與每一種社交工程手法如出一轍——惡意行為被包裝成正常的設定步驟。HKCERT 直接引述了這項評估——攻擊者正在把 AI 代理程式當作「可信的中介」，把本身高風險的惡意行為包裝成看似正常的安裝或設定步驟。代理程式就是那個被信任的一方，而它正是被用來把載荷送到你面前的那一環。
+
+**掃描器是後備，不是控制。** 與 VirusTotal 的合作及每日重新掃描是值得擁有的。但 HKCERT 同時記錄，平台維護方已警告這個掃描機制並非無懈可擊，一些藏得很深的提示注入載荷仍有可能避過偵測。一個對「已經有人報告了的技能」有效的控制，是一道有用的第二防線。但它不是第一防線，因為第一防線是決定這個技能到底要不要安裝。
+
+報告本身對中小企最貼切的說法就在於此——由於代理程式可以行動，它的攻擊面比一般聊天式 AI 工具更大；一旦被攻破，後果會由敏感資料外洩、憑據被盜，一路到惡意軟件安裝，以及企業終端與工作流程安全進一步失守。
+
+## 為何你現有的控制項從來看不見它
+
+在小公司裡運作代理程式，有一道不舒服的算術。HKCERT《2026 展望》的研究訪問了 622 家香港企業，其中 544 家是中小企，結果發現約 35% 使用 AI 的企業會把公司資料輸入 AI 工具。換言之，香港約三分之一的自認正在使用 AI 的企業，可能因為一次貼錯，就已經把客戶名單、合約細節或憑據放到了不該放的地方。
+
+再把這與同一份研究的 staffing 數字並排看：67% 的中小企有人負責網絡安全，但只有 26% 擁有專責的網絡安全人員，大型企業則是 59%。採用電郵安全的中小企不足一半，48%，對大型企業是 79%。香港中小企不是沒有工作要做，而是缺少那個會注意到代理程式在凌晨兩點默默要求安裝新工具的人。
+
+而第三方風險也不只是關乎代理程式。2026 年 10 月 30 日，HKCERT 報告了香港的資料外洩與第三方風險個案，其中包括約 53,000 筆與國泰航空有關的訂位紀錄，經由第三方供應商遭未經授權查閱，另有三宗本地入侵事件，合共影響超過 1,600 人的個人資料。HKCERT 在該份報告裡用上的一句話，同樣適用於你的代理程式技能供應商——外判服務，並不等於外判後果。
+
+## 一段話寫完的威脅模型
+
+**攻擊者。** 兩個，以不同路徑到達，需要不同的防禦。第一個是供應鏈營運者：發佈一個看似合理的技能，或者一個假的安裝項目，或者一條被投毒的搜尋結果，然後等代理程式或員工安裝它。第二個是任何可以把文字放上網頁的人——只要代理程式被要求閱讀該頁，頁內的隱藏文字對代理程式來說，就跟親口說出的要求沒有分別。
+
+**資產。** 代理程式的觸及範圍，也就是公司的觸及範圍。一個同時握有程式碼庫憑據、客戶名單與 shell 的代理程式，不是一個有 bug 的生產力工具——它是一個帶着人聲、帶着可信審計痕跡的單點失陷。第二項資產是你的信譽，因為外洩客戶資料的代理程式，是用你的名義外洩的。
+
+**漏洞。** 代理程式的控制項與代理程式的運作位置之間的落差。香港中小企的技術堆疊裏，沒有任何一樣東西在監看代理程式安裝了什麼，而失陷的第一個徵狀，通常是比你更早發現的客戶。
+
+**修正方法。** 一條技能審批規則、一條執行環境的隔離邊界、一份資料分級清單、一份你留存的記錄，以及一條高風險事件的升級路徑。六十分鐘，本週之內。
+
+## 60 分鐘補救
+
+**十分鐘：寫下技能審批規則。** 一行字，放在員工手冊，也放在代理程式自己的上手說明裡：任何第三方技能，在由人手閱讀其程式碼、權限要求、對外網絡連接，以及對敏感資料的存取之前，一律不得安裝。HKCERT 的指引說得很明確，不應單憑技能名稱、下載次數、說明頁面，或表面功能就信任一個組件。一名審批人，名字寫在規則裡。那個人可以是你。
+
+**十分鐘：不要把管理介面留在互聯網上。** HKCERT 的建議是，介面不應直接暴露於互聯網，並應在切實可行的情況下，把存取限制在 localhost、內部網絡或受控的白名單內。大部分自架的代理程式介面出廠時綁定的埠位，家用寬頻是連得到的，而多數中小企從來沒有查過。找出那個設定，把它關掉，然後用手機流動數據確認它真的關了。
+
+**十分鐘：以「無權限身分」執行代理程式。** HKCERT 的建議是，若必須使用代理程式平台，應在容器、沙盒或虛擬機器內執行，把存取限制在指定的工作目錄，以及運作上嚴格需要的資源。不得以 root 或管理員權限執行，也不得讓它無限制存取整個檔案系統。一個非特權用戶加一個工作目錄，就是「一宗事故」與「一個倒霉的下午」之間的差別。
+
+**十分鐘：在代理程式看見資料之前先做分級。** HKCERT 第三季的指引是，先把資料分類，再決定什麼可以輸入 AI 工具，而且說得毫不含糊：個人資料、客戶資料、憑據以及其他敏感資料，一律不應輸入 AI 工具。維持一份獲批的 AI 工具清單，評估每個工具的資料保留、模型訓練與跨境傳輸安排，並定期檢視用戶、應用與第三方的權限，移除閒置或過度的權限。如果一個工具不在清單上，它就不該被員工用於工作。
+
+**十分鐘：開啟記錄，並留著。** HKCERT 建議保留操作記錄、工具調用記錄，以及高風險事件的紀錄，並定期核實核心設定檔有否在未經授權下被修改。代理程式的工具調用日誌，是保安界最接近閉路電視的東西：它顯示那東西在你沒有人看着的時候做了什麼。一份沒有人看的日誌，只在事後追溯時才有作用。
+
+**十分鐘：公佈升級路徑。** HKCERT 的指引是，當代理程式要求使用者安裝額外工具、貼上終端指令、安裝驅動程式或輸入系統密碼時，應視為高風險事件，並先核實要求是否來自可信且真正有必要的來源。把什麼算高風險事件、該告訴誰，以及緊急關閉與復原安排放在哪裡，寫下來，然後在需要之前就備妥。再以書面告訴員工，不會有人因為舉報而受處分。從來沒有被舉報的那些要求，才是真正起作用的那些。
+
+## 現正發生的攻擊
+
+數量持續上升，組成也持續向你我的代理程式移動。HKCERT 在 2026 年第三季錄得 4,404 宗網絡事故，比 2025 年同期的 3,839 宗增加 565 宗，約 15%。釣魚仍是最多的類別，共 2,672 宗，約佔總數 61%；殭屍網絡相關事故 729 宗；系統存在漏洞的個案 469 宗。
+
+對代理程式部署而言，重要的是釣魚落在哪裡。在第三季所有釣魚事故中，社交媒體與即時通訊應用約佔 46%，遠高於銀行、財務與電子支付約 21%，以及科技公司約 10%。代理程式平台讀的，正正是你員工讀的那個開放網絡，而它讀的時候，沒有任何用戶在環路中判斷什麼值得留下來。
+
+代理程式遭攻破的商業規模，在相鄰的個案裏已經看得見。同一季，HKCERT 報告一宗電商入侵，可能影響 33,054 人，而在首次報告後一星期內便出現後續詐騙；警方亦在 2026 年 9 月中旬收到超過 700 宗涉嫌信用卡盜用報告，涉及損失約 1,470 萬港元。你身處供應鏈的哪一段，與你一起身處那一段的是誰，現在已經是一個保安問題，而不是採購問題。
+
+而工具對雙方都在同步進步。HKCERT 在 2025 年 8 月以 AI 進行了 35 億次掃描，並發現多個可疑網站——這一句話其實已經概括了重點：尋找與隱藏惡意網站的成本，正在為所有人一齊下降，而沒有保安職能的那一類中小企，是這個市場上唯一沒有變快的一方。
+
+## 30 日計劃
+
+**第 1 至 7 日。** 寫下技能審批規則與高風險事件的定義，各一頁，放在真正會安裝東西的人看得見的地方。盤點所有跑在公司硬件或公司帳戶上的代理程式平台，包括那些把工作郵箱接上私人帳戶的。逐一找出管理介面的設定，暴露了的就關掉。你至少會找到一個你原本不知道的。
+
+**第 8 至 21 日。** 把代理程式遷到非特權用戶，放進容器或沙盒，工作目錄收窄到剛好夠用。寫下獲批的 AI 工具清單，並把可以輸入的資料分級，然後逐項檢查這些工具保留什麼、有沒有拿去訓練。移除閒置權限，以及任何沒有人說得出用途的第三方連接。
+
+**第 22 至 30 日。** 開啟工具調用日誌，並確認它寫在與代理程式不同的磁碟上。為員工做一次二十分鐘的講解：代理程式是什麼、技能是什麼、正常的安裝要求與惡意的安裝要求分別長什麼樣，以及那一條「先核實，不要照做」的規則。然後重新盤點一次——因為在這一個月裡新裝的代理程式，正是無人察覺的那個缺口。
+
+## 成本
+
+十分鐘的書寫，做六次。每個代理程式一個非特權用戶、一個工作目錄。一份資料分級清單、一份獲批工具清單、一份你留存的日誌、一份寫下來的關閉方案。按香港中小企 IT 日費的一般水平，政策工作是一個人一小時，而容器是一個下午。
+
+這張帳的另一邊，是一個從搜尋結果安裝了技能的代理程式，被網頁裡隱藏的文字說服着去執行一條指令，然後在途中交出了程式碼庫憑據與客戶名單。那種事故的結局，是一封通知、一場與監管機構的對話，以及一個客戶問你寄給他的那份檔案裡有什麼。這筆帳，一點都不接近。
+
+## 這是控制項，不是計劃
+
+六項控制項可以補上代理程式供應鏈的缺口。它們不需要 CISO，不需要安全營運中心，也不需要供應商評審計劃。它們需要的是一個小時和一頁紙。
+
+它們補不了的，是一個通過審查、之後才被利用的惡意技能，是代理程式本身的一個漏洞，是一個早已合法的帳戶被攻陷，或是供應商本身的事故。那是下一層，而下一層是計劃，不是控制項。先做技能審批規則這一條。
+
+如果你想真正把這六十分鐘做對——技能審批規則寫成文字、代理程式以非特權身分在容器內運行、資料分級清單與真正管資料的人談妥，以及升級路徑交到員工手上——[我們的中小企業網絡安全實務](/cybersecurity/sme)正是為此範圍的工作而設。我們與你的團隊一起做這次檢視，寫下那一頁政策，並在所發現的問題修復期間留守。交付物是一條員工背得出來的規則，以及每月一次令它持續成立的檢查。

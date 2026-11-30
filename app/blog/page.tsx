@@ -484,6 +484,22 @@ export default function BlogPage() {
           readTime: 8,
           publishedAt: '2026-11-23T00:00:00Z',
         },
+        {
+          id: '19',
+          title: 'The Skill Your AI Agent Just Installed: HKCERT on Untrusted Code and a 60-Minute Vetting Rule for Hong Kong SMEs',
+          titleZh: '你的 AI 代理程式自行安裝的技能：HKCERT 對不受信任程式碼的警告，以及香港中小企 60 分鐘審查規則',
+          slug: 'ai-agent-skill-supply-chain-hk-sme-2026',
+          excerpt:
+            'Around 35% of Hong Kong businesses using AI would put corporate data into AI tools, and only 26% of SMEs have dedicated cybersecurity personnel. HKCERT now warns that third-party agent skills should be treated as untrusted code. Here is the 60-minute vetting rule that closes the gap.',
+          excerptZh:
+            '約 35% 使用 AI 的香港企業會把公司資料輸入 AI 工具，而只有 26% 的中小企有專責網絡安全人員。HKCERT 現警告第三方代理程式技能必須視為不受信任的程式碼。以下是可以補上這個缺口的 60 分鐘審查規則。',
+          category: 'Cybersecurity',
+          authorZh: 'Celestial Tech 團隊',
+          coverImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600&q=80',
+          author: 'Celestial Tech Team',
+          readTime: 8,
+          publishedAt: '2026-11-30T00:00:00Z',
+        },
       ] as Post[]).sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
       ),
