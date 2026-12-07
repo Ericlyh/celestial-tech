@@ -3566,6 +3566,244 @@ If you want the sixty minutes done properly, with the skill approval rule writte
 
 如果你想真正把這六十分鐘做對——技能審批規則寫成文字、代理程式以非特權身分在容器內運行、資料分級清單與真正管資料的人談妥，以及升級路徑交到員工手上——[我們的中小企業網絡安全實務](/cybersecurity/sme)正是為此範圍的工作而設。我們與你的團隊一起做這次檢視，寫下那一頁政策，並在所發現的問題修復期間留守。交付物是一條員工背得出來的規則，以及每月一次令它持續成立的檢查。`,
   },
+  'oauth-token-abuse-device-code-hk-sme-2026': {
+    id: '20',
+    title: 'The Login That Looked Real: HKCERT on OAuth Token Abuse and a 45-Minute Consent Rule for Hong Kong SMEs',
+    titleZh: '那個看起來是真的登入：HKCERT 談 OAuth 權杖濫用，以及香港中小企 45 分鐘同意權限規則',
+    slug: 'oauth-token-abuse-device-code-hk-sme-2026',
+    excerpt:
+      'Only 26% of Hong Kong SMEs have dedicated cybersecurity personnel, and HKCERT now warns that attackers no longer need a password at all. Device code phishing uses a genuine Microsoft login page and a valid MFA prompt, then takes the access token home. Here is the 45-minute consent rule that closes the gap.',
+    excerptZh:
+      '只有 26% 的香港中小企有專責網絡安全人員，而 HKCERT 現警告，攻擊者已經完全不需要密碼。裝置代碼釣魚使用真正的微軟登入頁面與有效的多因素驗證提示，然後把存取權杖帶走。以下是可以補上這個缺口的 45 分鐘同意權限規則。',
+    category: 'Cybersecurity',
+    coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1600&q=80',
+    author: 'Celestial Tech Team',
+    authorZh: 'Celestial Tech 團隊',
+    readTime: 8,
+    publishedAt: '2026-12-07T00:00:00Z',
+    sourceUrl: null,
+    sourceName: 'Editorial',
+    content: `## The login that looked real
+
+Hong Kong recorded 15,877 cybersecurity incidents in 2025, a record high and a 27% increase on the year before, according to HKCERT's Hong Kong Cybersecurity Outlook 2026, released at a media briefing on 28 January 2026. Phishing was 57% of that total.
+
+What changed in 2026 is not the phishing. It is the way the attacker gets in. On 17 June 2026, with the entry last updated on 16 October 2026, HKCERT published a security blog on OAuth risks, and the sentence in it that matters to an SME owner is short enough to write on a whiteboard: attackers are increasingly exploiting the legitimate mechanisms of OAuth to launch attacks, and these attacks do not necessarily rely on traditional credential theft, nor do they always involve fake login pages.
+
+That removes the two things most Hong Kong SMEs are actually relying on. The fake login page, and the password.
+
+## How device code phishing works
+
+OAuth (Open Authorisation) is the mechanism that lets an application reach your resources without ever seeing your password. It is the plumbing under almost every SaaS sign-in you have ever used, and it is also the route HKCERT describes the attack now taking in the field.
+
+The device code flow was built for devices with limited input: a smart TV, a printer, an IoT device. The flow asks you to open a webpage on another device and type a short code to complete the sign-in.
+
+Now put an attacker in that flow. The attacker starts a legitimate device authentication request and obtains a valid code. The attacker then sends that code to your staff by email or messaging, and asks them to enter it on the real login page. Your staff types the code into Microsoft's actual sign-in page, completes authentication and completes MFA, because that page really is the real page and that prompt really is the real prompt.
+
+That is exactly when the attacker gets their prize. HKCERT is precise about the mechanism: once the victim completes authentication and multi-factor authentication, the attacker obtains the corresponding access token and refresh token, enabling persistent access. Microsoft has reported that such attacks can grant attackers tokens immediately after successful authentication.
+
+> **A real login page, a real MFA prompt and a real session — handed to the attacker by your own staff member, who believed they were signing in.**
+
+Nothing about that flow looks like an attack. That is the entire design.
+
+## What HKCERT found in the field
+
+Three patterns in the advisory matter for a Hong Kong firm, and each one lands on a decision an SME makes without noticing it.
+
+**The code arrives through a channel your staff already trust.** HKCERT records these attacks being run with social engineering that mimics Microsoft Teams invitations. More recent campaigns have moved to highly personalised themes: quotation requests, invoices and job related communications. That is a shift from mass phishing to targeted exploitation of legitimate workflows, and it is aimed at exactly the messages a Hong Kong SME receives every day.
+
+**The authorisation request was already prepared for you.** In a token abuse attack the attacker does not need your password at all. They use phishing, a malicious application, or a manipulated consent flow to get you to complete a legitimate authorisation without noticing, and the authorisation request has been pre-configured and controlled by the attacker. Once you approve it, the attacker uses the resulting access token to read mail, download documents and reach cloud resources, without triggering another login prompt.
+
+**Redirection abuse moves the landing page.** Attackers redirect you from what looks like a trusted identity provider page to infrastructure they control, by manipulating the legitimate redirect chain that carries authentication results back to the application. You only ever see trusted pages. The chain underneath is rewritten.
+
+HKCERT's own summary of why this is harder is the part worth remembering: because these attacks use legitimate authentication and authorisation mechanisms rather than fake login pages, and because a valid access token works for its full validity period, monitoring that focuses on password anomalies or basic MFA states can miss it entirely. If a refresh token is also compromised, the access is prolonged.
+
+The fix is not a new product category. The IETF's RFC 9700, cited in the advisory, already expanded the OAuth 2.0 threat model and deprecated less secure implementation patterns.
+
+## Why the controls you already own never see it
+
+Here is the uncomfortable part for an SME that has done the reasonable things.
+
+**MFA did not fail.** Your staff completed MFA. It was a genuine prompt on a genuine page, and completing it correctly is precisely what handed over the token. There is no failed login to alert on, because there was never a failed login.
+
+**Nothing changed in the password.** The attacker never took it, so credential monitoring, forced resets and password reuse warnings have nothing to fire on.
+
+**The email gateway had nothing to filter.** The destination was the real Microsoft login domain.
+
+**Your staff were not trained for this.** Most Hong Kong SMEs train staff to look for a fake page, and to treat an unexpected code as suspicious in the banking context, where a one-time password arriving by message is already a known scam. The general rule people carry is "do not enter codes that people ask you to enter." That rule is correct for a one-time password and it is exactly wrong for a device code, because the device code is not a secret the attacker stole. It is a real code, for a real sign-in, that the attacker started.
+
+**The channel is the one where your guard is lowest.** HKCERT recorded that social media and instant messaging applications accounted for approximately 46% of phishing targets in the third quarter of 2026, considerably higher than banking, financial services and e-payment at approximately 21%. The lure for an OAuth attack is a message, and messages are where legitimate work now arrives.
+
+Then there is the reach. HKCERT's 18 November 2026 warning about a series of incidents affecting Hong Kong organisations makes the point about reach precisely: the impact depends on how much data the relevant system holds and how much data the compromised account can reach. A token that carries mail read and files read scope is not a small token. It is a standing key to your customer correspondence and your document store, and the refresh token means the attacker can mint new access tokens when the first one expires.
+
+## The threat model in one paragraph
+
+**Adversary.** Two of them. The first is a phishing operator who now runs device code phishing instead of a fake page: they start a legitimate device authentication request to obtain a valid code, send that code to your staff, and wait for somebody to paste it into the real login page. The second is an operator who wants a foothold inside a target's cloud tenant to run a further campaign, and who uses the resulting token to read mail and harvest the next set of credentials. RFC 9700 widened the OAuth threat model because the second group exists.
+
+**Asset.** The access token, and everything it can reach. A token carrying mail read, files read and directory read scope is a standing key to your customer correspondence and your document store, and the refresh token makes it renewable.
+
+**Vulnerability.** The distance between what your staff were trained to check and what the attack actually asks of them. The training says check the sender and the page. This attack supplies a real page, and often arrives through a message your staff treat as routine.
+
+**Fix.** One blocked flow, one monitored sign-in type, one consent rule, one token scope review, one implementation standard, one page written down. Forty-five minutes, this week.
+
+## The 45-minute fix
+
+**Ten minutes: block the flow you do not need.** HKCERT's first recommendation is to restrict or block device code flow using Conditional Access. Microsoft, in the guidance HKCERT carries, calls device code flow a higher-risk authentication method that can be used in phishing attacks, or to reach corporate resources from unmanaged devices. Where a business need genuinely exists, limit it to clearly defined and controlled contexts rather than leaving it open to everyone.
+
+**Ten minutes: turn it on in report-only mode first.** HKCERT's second recommendation is not to flip the switch blind. Microsoft recommends assessing the impact in report-only mode before enforcing a blocking policy, because you need to know which legitimate scenarios still depend on the flow. Exception lists, including emergency access and break-glass accounts, should be managed carefully and reviewed regularly.
+
+**Ten minutes: treat device code sign-ins as an alarm.** HKCERT's third recommendation is to strengthen monitoring of sign-ins that use the flow, and to treat them as a high-value monitoring signal. Review unusual IP addresses, suspicious geographic locations, abnormal sign-in patterns and what the token did afterwards. If you do not sit in the console yourself, ask your provider for the device code sign-in log, and ask what else in that log nobody has ever read.
+
+**Ten minutes: write the consent rule.** Users should not be able to grant high-risk or unnecessary third-party applications access to enterprise resources without oversight, and higher-privilege consent requests should be subject to stricter approval. That is one page: who approves, what gets approved, and how often the list gets read.
+
+**Five minutes: narrow what the surviving tokens can reach.** Token governance belongs in identity protection. Limit token permissions, scope and accessible resources wherever possible, and treat a token that can export in bulk as the exception that needs a name attached to it.
+
+**Five minutes: write the implementation standard down.** HKCERT's final recommendation is to prefer stronger OAuth implementation choices. Microsoft recommends the authorisation code flow with PKCE for relevant application types, and the IETF's current best practice for OAuth 2.0 states that older, less secure operating modes are no longer recommended.
+
+If you are not the person who sits in the console, all six of these become one email. Ask your IT provider for the device code flow to be blocked by default, the device code sign-in log to be sent to you monthly, and the consented application list to be reviewed once a quarter. Ask for it in writing. The reply is the artefact.
+
+## What is landing right now
+
+The volume keeps climbing. HKCERT recorded 4,404 security incidents in the third quarter of 2026, an increase of 565, or approximately 15%, from 3,839 in the same period of 2025. Phishing stayed the largest category at 2,672 cases, approximately 61% of the total, with botnet incidents at 729 and vulnerable system incidents at 469.
+
+Identity is also where the control gaps are. In a survey published by the Cloud Security Alliance, 507 security professionals ranked 23 cloud security issues, and identity and access management came first, with AI-enhanced attacks second and insecure third-party services among the leading concerns.
+
+And in November HKCERT warned about a series of cybersecurity incidents affecting Hong Kong organisations across travel, education and retail, including unauthorised access to the back-end administration system of EGL Tours' third-party information technology service provider, an incident at Hong Kong Metropolitan University that may have involved approximately 5,000 individuals, and an incident announced by A.S. Watson Group involving a third-party supplier. HKCERT was careful to say there is currently no information indicating that they resulted from the same method of attack. The point was not a common method. The point was that organisational data may not sit solely inside the organisation's core network, and that it is also held by third-party service providers, cloud platforms, back-end systems, testing environments and backups.
+
+That is the same shape of exposure an OAuth token creates. A legitimate credential, an approved access, and no alarm.
+
+## The 30-day plan
+
+**Days 1 to 7.** Write the one page and send the one email. Name the device code flow, the consent approval rule, the token scope review and the sign-in log. Ask your administrator or IT provider in writing who will action each item, and get a reply that names a person and a date. If there is no reply in a week, escalate to whoever signs the invoice.
+
+**Days 8 to 21.** Run the flow in report-only mode and read what comes back. You are looking for legitimate processes that break, not for evidence of an attack, and the two look the same in a log. Export the list of consented applications and put a business reason next to each one. Pull the device code sign-in entries for the last 90 days and check the IP addresses and the locations.
+
+**Days 22 to 30.** Turn the block on for everyone except the named exceptions. Revoke every consent with no business reason attached. Narrow the scopes on what stays. Then run a twenty-minute session with staff: what an OAuth consent screen looks like, what a device code is, and the rule that a code or an approval you did not start is a stop, plus the rule that nobody will be disciplined for reporting one. The requests nobody reports are the ones that work.
+
+## The cost
+
+Ten minutes of writing, six times. One blocked flow, one sign-in log, one consent list, one scope review, one standard. The console work is an afternoon for somebody who does this often, or a line in an email to somebody who does.
+
+The other side of that ledger is a standing key to your mail and your documents, held by someone you have never met, renewing itself, with a plausible audit trail that shows a legitimate app doing a legitimate thing. That is the incident that ends in a customer asking how a stranger knew their order number.
+
+## This is a control set, not a programme
+
+Six actions close the device code gap. They do not need a CISO, a security operations centre or a supplier assessment programme. They need forty-five minutes and a page.
+
+What they do not close: an attacker who already holds a valid token from a consented application you never reviewed, a phishing message that arrives with no code at all, or a third-party supplier's own breach. That is the next layer, and the next layer is a programme rather than a control. Start with the block.
+
+If you want the forty-five minutes done properly, with the device code flow blocked and the exceptions named, the consent rule written down and approved by your staff, the sign-in log reviewed, and the remaining token scopes narrowed, [our SME cybersecurity practice](/cybersecurity/sme) is set up for exactly this scope of work. We run the review with your team, write the one-page policy, and stay while the findings get fixed. The deliverable is a rule your staff can repeat from memory and a monthly check that keeps it true.
+`,
+    contentZh: `## 那個看起來是真的登入
+
+根據 HKCERT 於 2026 年 1 月 28 日發表《香港網絡安全展望 2026》，香港在 2025 年錄得 15,877 宗網絡事故，創歷史新高，按年上升 27%。當中釣魚佔 57%。
+
+2026 年真正改變了的，不是釣魚，而是攻擊者進來的方式。2026 年 6 月 17 日，HKCERT 發表了一篇關於 OAuth 風險的安全博客（最後更新於 2026 年 10 月 16 日），而當中有一句話短得可以直接寫在白板上——攻擊者正日益利用 OAuth 的正當機制發動攻擊，而這些攻擊不一定依賴傳統的憑證盜竊，也不一定涉及假登入頁面。
+
+這一來，香港多數中小企真正倚賴的兩樣東西都沒了。那個假登入頁面，以及密碼。
+
+## 裝置代碼釣魚是怎麼運作的
+
+OAuth（Open Authorisation，開放授權）是一種讓應用程式在完全看不到你密碼的情況下取用你資源的機制。你用過的每一個 SaaS 登入，背後幾乎都有它。而它同時也是 HKCERT 描述現行攻擊所走的路徑。
+
+裝置代碼流程（device code flow）本來是為輸入方式有限的裝置而設：智能電視、打印機、物聯網裝置。流程要求你在另一台裝置上開啟一個網頁，輸入一串短代碼来完成登入。
+
+現在把攻擊者放進這個流程。攻擊者發起一個正當的裝置驗證請求，取得一段有效代碼，然後透過電郵或即時訊息把代碼送給你的員工，請他們在真正的登入頁面輸入。員工於是走到微軟真正的登入頁面，完成驗證，也完成多因素驗證——因為那個頁面確實是真的頁面，那個提示也確實是真的提示。
+
+而那正是攻擊者收穫的時刻。HKCERT 對機制的描述很精確：受害者一旦完成驗證與多因素驗證，攻擊者便取得相應的存取權杖（access token）與更新權杖（refresh token），取得持續存取的能力。微軟已報告指這類攻擊可以在成功驗證後立即把權杖交到攻擊者手上。
+
+> **一個真正的登入頁面、一個真正的多因素驗證提示、一個真正的 session——全部由你自己的員工交到攻擊者手上，而那位員工深信自己只是在登入。**
+
+這個流程之中，沒有任何一處看起來像攻擊。而這正是它的設計。
+
+## HKCERT 在真實世界找到了什麼
+
+報告裡的三種模式，對香港公司尤其重要，而每一種都對應着一個中小企在不自覺中作出的決定。
+
+**代碼透過員工已經信任的渠道送達。** HKCERT 記錄了這些攻擊以模仿 Microsoft Teams 邀請的社交工程手法運作。較近的攻擊已轉向高度個人化的主題：報價要求、發票，以及工作相關的通訊。這是從大規模釣魚轉向針對正當工作流程的定向利用，而瞄準的正是香港中小企每天都在收到的訊息。
+
+**授權請求已經為你準備好。** 在權杖濫用的攻擊中，攻擊者根本不需要你的密碼。他們利用釣魚、惡意應用程式或被操縱的同意流程，讓你在不知情下完成一次正當的授權，而該授權請求早已預先設定並由攻擊者控制。一旦你批准，攻擊者便可用所得的存取權杖讀取郵件、下載文件、取用雲端資源，全程不會再觸發任何登入提示。
+
+**重新導向濫用移動了落地頁。** 攻擊者把看起來像是可信身分供應商頁面的流量，重新導向他們控制的基礎設施，方法就在於操縱把驗證結果傳回應用程式的正當重新導向鏈。你只看見可信的頁面，底下的鏈卻已被改寫。
+
+HKCERT 自己對「為何這種攻擊更難被發現」的總結，是最值得記住的部分：因為這些攻擊利用的是正當的驗證與授權機制，而不是假登入頁面；又因為有效的存取權杖在其有效期內一直可用，所以只盯住密碼異常或基本多因素驗證狀態的監控，可能完全看不見它。若更新權杖同時被奪，受害時間更會被延長。
+
+補救方法並不需要新的產品類別。報告引用的 IETF RFC 9700，早就把 OAuth 2.0 的威脅模型擴大了，並已廢止較不安全的實作模式。
+
+## 為何你現有的控制項從來看不見它
+
+以下是對一家做足合理準備的中小企而言，最令人不安的部分。
+
+**多因素驗證並沒有失效。** 員工完成了多因素驗證。那是真正頁面上的真正提示，而「正確地完成它」正是交出權杖的動作。沒有失敗的登入可以觸發告警，因為從頭到尾沒有失敗的登入。
+
+**密碼沒有變。** 攻擊者從未取走密碼，所以憑證監控、強制更換密碼與密碼重用警告，全部都沒有可觸發的對象。
+
+**電郵閘道沒有東西可以過濾。** 目的地是真正的微軟登入網域。
+
+**你的員工沒有為此受過訓練。** 多數香港中小企教員工認假頁面，並教他們在銀行情境下把突然收到的驗證碼視為可疑——一次性密碼透過訊息送來，本來就是眾所周知的騙局。但人們普遍記住的那條規則是「不要輸入別人叫你輸入的代碼」。這條規則對一次性密碼是對的，對裝置代碼卻恰好是錯的：裝置代碼不是攻擊者偷到的機密。它是一段真實的代碼，對應一次真實的登入，而發起這次登入的正是攻擊者。
+
+**渠道正是你戒心最低的地方。** HKCERT 記錄，2026 年第三季，社交媒體與即時通訊應用佔釣魚目標約 46%，遠高於銀行、財務服務與電子支付約 21%。OAuth 攻擊的誘餌是一段訊息，而訊息正是今天正當工作抵達的地方。
+
+然後是觸及範圍。HKCERT 於 2026 年 11 月 18 日就一連串影響香港機構的事故發出警告，談的正是觸及範圍：影響大小取決於相關系統存放多少資料，以及被入侵的帳戶能觸及多少資料。一個具備郵件讀取與檔案讀取權限的權杖並不細小。它是你客戶往來郵件與文件存放區的一把長期鑰匙，而更新權杖意味著第一個權杖到期時，攻擊者可以再鑄造新的存取權杖。
+
+## 一段話寫完的威脅模型
+
+**攻擊者。** 兩類。他們的出發點與所需防禦各不相同。第一類是釣魚操作者，只是改用裝置代碼釣魚而非假頁面：發起正當的裝置驗證請求取得有效代碼，把代碼送給你的員工，然後等有人把它貼進真正的登入頁面。第二類是想在目標雲端租戶內取得據點、藉此展開下一輪行動的操作者，他們利用得手的權杖讀取郵件，再收集下一輪憑證。RFC 9700 擴闊 OAuth 威脅模型，正正就是因為第二類人確實存在。
+
+**資產。** 存取權杖，以及它能觸及的一切。一個具備郵件讀取、檔案讀取與目錄讀取權限的權杖，就是你客戶往來郵件與文件存放區的一把長期鑰匙，而更新權杖令它可以續期。
+
+**漏洞。** 員工受訓時要檢查的東西，與這次攻擊真正要求他們做的事之間，那段距離。訓練內容是「檢查寄件人與頁面」。這次攻擊提供的是一個真實頁面，而且往往透過員工視為日常的訊息送達。
+
+**補救。** 一個封鎖的流程、一種要監控的登入類型、一條同意權限規則、一次權杖範圍檢視、一份實作標準，以及一頁寫下來的說明。四十五分鐘，就在本週。
+
+## 45 分鐘補救
+
+**十分鐘：封鎖你不需要的流程。** HKCERT 的第一項建議，是使用條件存取（Conditional Access）限制或封鎖裝置代碼流程。HKCERT 引述的微軟指引指出，裝置代碼流程屬高風險驗證方法，可用於釣魚攻擊，或用來從未受管理的裝置取用企業資源。若確有業務需要，就把它限制在界定清晰並受控的情境，而不是任由所有人使用。
+
+**十分鐘：先以只報告模式開啟。** HKCERT 的第二項建議不是盲目地扳下掣。微軟建議在執行封鎖政策之前，先以只報告模式評估影響，因為你需要知道哪些正當情境仍然依賴這個流程。例外清單，包括緊急存取與緊急後門帳戶，應當小心管理並定期檢視。
+
+**十分鐘：把裝置代碼登入當成警報。** HKCERT 的第三項建議，是加強對使用該流程之登入的監控，並視之為高價值的監控訊號。要檢視不尋常的 IP 網址、可疑的地理位置、異常的登入模式，以及權杖取得後做了什麼。如果你本人不坐在主控台前，就向供應商索取裝置代碼登入日誌，並順便問問那份日誌裡還有什麼從來沒有人看過。
+
+**十分鐘：寫下同意權限規則。** 使用者不應能在沒有監督的情況下，為第三方應用程式授予高風險或不必要的企業資源存取權限，而較高權限的同意要求應受更嚴格的審批。那是一頁紙：誰審批、審批什麼，以及這份清單多久看一次。
+
+**五分鐘：收窄留下的權杖能觸及的範圍。** 權杖治理屬於身分保護的一部分。在可能的情況下限制權杖的權限、範圍與可存取資源，並把可以大量匯出資料的權杖，當成需要具名批准的例外處理。
+
+**五分鐘：把實作標準寫下來。** HKCERT 的最後一項建議，是採用更安全的 OAuth 實作方式。微軟建議在相關應用程式類型採用授權碼流程加 PKCE，而 IETF 現行的 OAuth 2.0 最佳實務亦指出，較舊、較不安全的運作模式已不再獲推薦。
+
+如果你不是坐在主控台前的那個人，以上六項就變成一封電郵。向你的 IT 供應商提出三項要求：裝置代碼流程預設封鎖、裝置代碼登入日誌每月送到你手上，以及已同意的應用程式清單每季檢視一次。以書面提出。那份回覆才是真正的交付物。
+
+## 現正發生的攻擊
+
+量仍在上升。HKCERT 在 2026 年第三季錄得 4,404 宗安全事件，比 2025 年同期的 3,839 宗增加 565 宗，約 15%。釣魚仍佔最大宗數，2,672 宗，約佔總數 61%；殭屍網絡個案 729 宗，系統存在漏洞的個案 469 宗。
+
+身分管理也是控制缺口所在。在雲端安全聯盟（Cloud Security Alliance）發表的一項調查中，507 名網絡安全專業人員為 23 項雲端安全問題排序，身分與存取管理排在第一位，AI 增強的攻擊排第二，而不安全第三方服務亦位列主要憂慮之中。
+
+十一月，HKCERT 就一連串影響香港機構的網絡安全與資料外洩事故發出警告，涉事行業橫跨旅遊、教育與零售，包括 EGL Tours 的第三方資訊科技服務供應商後端管理系統被未經授權存取、香港都會大學一宗可能涉及約 5,000 名人士的事故，以及 A.S. Watson 集團公布的一宗涉及第三方供應商的事故。HKCERT 謹慎指出，目前並無資料顯示這些事故源於同一種攻擊方法。重點不在於攻擊方法相同。重點在於機構的資料未必只存放在機構的核心網絡之內，它同時存在於第三方服務供應商、雲端平台、後端系統、測試環境與備份之中。
+
+而這與 OAuth 權杖造成的曝險，是同一種形狀。一個正當的憑證、一項已批准的存取權限，以及沒有響起的警報。
+
+## 30 日計劃
+
+**第 1 至 7 日。** 寫下那一頁紙，寄出那一封電郵。列明裝置代碼流程、同意權限審批規則、權杖範圍檢視與登入日誌。以書面要求你的管理員或 IT 供應商，並取得一份指名負責人與日期的回覆。若一星期內沒有回覆，就向簽發 IT 發票的人升級處理。
+
+**第 8 至 21 日。** 以只報告模式運行該流程，讀完結果。你要找的是哪些正常流程仍然依賴它，而不是攻擊證據，而在日誌裡兩者長得一模一樣。匯出已同意的應用程式清單，為每一項寫下一個業務理由。取過去 90 日的裝置代碼登入記錄，檢視其 IP 網址與地理位置。
+
+**第 22 至 30 日。** 除了列名的例外情況，為所有人開啟封鎖。撤銷每一項沒有業務理由的同意權限，收窄留下的權杖範圍。然後為員工做一次二十分鐘的講解：OAuth 同意畫面長什麼樣、裝置代碼是什麼，以及那條「不是你發起的代碼或批准就停下來」的規則，再加上「不會有人因為舉報而受處分」這條規則。沒有人舉報的那些要求，才是真正起作用的要求。
+
+## 成本
+
+十分鐘的書寫，做六次。一個封鎖的流程、一份登入日誌、一張同意權限清單、一次範圍檢視、一份標準。主控台的工作，對常做這行的人來說是一個下午；對不做這行的人來說，是電郵裡的一行字。
+
+這張帳的另一邊，是一把開着你郵件與文件的長期鑰匙，握在一個你從未見過的人手上，而且可以自行續期，留下一條看似合理的稽核軌跡，顯示一個正當應用程式在做一件正當的事。那種事故的結局，是一個客戶問：陌生人怎麼知道我的訂單編號。
+
+## 這是控制項，不是計劃
+
+六項行動可以補上裝置代碼的缺口。它們不需要 CISO，不需要安全營運中心，也不需要供應商評審計劃。它們需要四十五分鐘和一頁紙。
+
+它們補不了的，是一個已經由你從未檢視過的已同意應用程式發出、而攻擊者已持有的有效權杖，是一則完全沒有代碼的釣魚訊息，或是供應商本身的事故。那是下一層，而下一層是計劃，不是控制項。先做封鎖這一條。
+
+如果你想真正把這四十五分鐘做對——裝置代碼流程封鎖並列明例外、同意權限規則寫成文字並由員工認可、登入日誌完成檢視，以及留下的權杖範圍收窄——[我們的中小企業網絡安全實務](/cybersecurity/sme)正是為此範圍的工作而設。我們與你的團隊一起做這次檢視，寫下那一頁政策，並在所發現的問題修復期間留守。交付物是一條員工背得出來的規則，以及每月一次令它持續成立的檢查。
+`,
+  },
 }
 
 /**

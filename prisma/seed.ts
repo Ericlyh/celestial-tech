@@ -1321,6 +1321,23 @@ LLM 大幅加速攻擊的偵察階段。攻擊者可要求模型枚舉 LinkedIn 
     published: true,
     sourceName: 'Editorial',
   },
+  {
+    slug: 'oauth-token-abuse-device-code-hk-sme-2026',
+    title: 'The Login That Looked Real: HKCERT on OAuth Token Abuse and a 45-Minute Consent Rule for Hong Kong SMEs',
+    titleZh: '那個看起來是真的登入：HKCERT 談 OAuth 權杖濫用，以及香港中小企 45 分鐘同意權限規則',
+    excerpt:
+      'Only 26% of Hong Kong SMEs have dedicated cybersecurity personnel, and HKCERT now warns that attackers no longer need a password at all. Device code phishing uses a genuine Microsoft login page and a valid MFA prompt, then takes the access token home. Here is the 45-minute consent rule that closes the gap.',
+    excerptZh:
+      '只有 26% 的香港中小企有專責網絡安全人員，而 HKCERT 現警告，攻擊者已經完全不需要密碼。裝置代碼釣魚使用真正的微軟登入頁面與有效的多因素驗證提示，然後把存取權杖帶走。以下是可以補上這個缺口的 45 分鐘同意權限規則。',
+    content: 'Editorial — see /blog/oauth-token-abuse-device-code-hk-sme-2026 for the published post. The MDX body is in app/blog/[slug]/page.tsx STATIC_POSTS for the live page; this row keeps the DB-side title/excerpt/category in sync so future cross-posting or index rebuilds (e.g. a future Supabase swap) do not lose the metadata.',
+    category: 'Cybersecurity',
+    coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1600&q=80',
+    author: 'Celestial Tech Team',
+    authorZh: 'Celestial Tech 團隊',
+    readTime: 8,
+    published: true,
+    sourceName: 'Editorial',
+  },
 ]
 
 async function main() {

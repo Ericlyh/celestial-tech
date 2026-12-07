@@ -500,6 +500,22 @@ export default function BlogPage() {
           readTime: 8,
           publishedAt: '2026-11-30T00:00:00Z',
         },
+        {
+          id: '20',
+          title: 'The Login That Looked Real: HKCERT on OAuth Token Abuse and a 45-Minute Consent Rule for Hong Kong SMEs',
+          titleZh: '那個看起來是真的登入：HKCERT 談 OAuth 權杖濫用，以及香港中小企 45 分鐘同意權限規則',
+          slug: 'oauth-token-abuse-device-code-hk-sme-2026',
+          excerpt:
+            'Only 26% of Hong Kong SMEs have dedicated cybersecurity personnel, and HKCERT now warns that attackers no longer need a password at all. Device code phishing uses a genuine Microsoft login page and a valid MFA prompt, then takes the access token home. Here is the 45-minute consent rule that closes the gap.',
+          excerptZh:
+            '只有 26% 的香港中小企有專責網絡安全人員，而 HKCERT 現警告，攻擊者已經完全不需要密碼。裝置代碼釣魚使用真正的微軟登入頁面與有效的多因素驗證提示，然後把存取權杖帶走。以下是可以補上這個缺口的 45 分鐘同意權限規則。',
+          category: 'Cybersecurity',
+          authorZh: 'Celestial Tech 團隊',
+          coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1600&q=80',
+          author: 'Celestial Tech Team',
+          readTime: 8,
+          publishedAt: '2026-12-07T00:00:00Z',
+        },
       ] as Post[]).sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
       ),
