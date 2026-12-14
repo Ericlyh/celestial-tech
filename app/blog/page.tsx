@@ -516,6 +516,22 @@ export default function BlogPage() {
           readTime: 8,
           publishedAt: '2026-12-07T00:00:00Z',
         },
+        {
+          id: '21',
+          title: 'The PHP You Did Not Know You Ran: HKCERT on PHP2Shell and a 60-Minute Inventory Rule for Hong Kong SMEs',
+          titleZh: '你不知道自己正在運行的 PHP：HKCERT 談 PHP2Shell，以及香港中小企 60 分鐘資產盤點規則',
+          slug: 'php2shell-php-inventory-hk-sme-2026',
+          excerpt:
+            'HKCERT says two critical PHP flaws, CVE-2026-109618 and CVE-2026-109619, are already exploited in the wild — and its bulletin links advisories from F5, Citrix, Palo Alto, Cisco, Juniper, Check Point, QNAP and Synology. The bug is not only in your website. Here is the 60-minute inventory rule that finds the PHP you did not know you ran.',
+          excerptZh:
+            'HKCERT 指兩個嚴重 PHP 漏洞 CVE-2026-109618 與 CVE-2026-109619 已在真實世界被利用，而其公告同時列出 F5、Citrix、Palo Alto、Cisco、Juniper、Check Point、QNAP 與 Synology 的安全通告。漏洞不只在你的網站。以下是可以找出「你不知道自己正在運行的 PHP」的 60 分鐘盤點規則。',
+          category: 'Cybersecurity',
+          authorZh: 'Celestial Tech 團隊',
+          coverImage: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1600&q=80',
+          author: 'Celestial Tech Team',
+          readTime: 8,
+          publishedAt: '2026-12-15T00:00:00Z',
+        },
       ] as Post[]).sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
       ),

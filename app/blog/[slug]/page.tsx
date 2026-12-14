@@ -3804,6 +3804,204 @@ HKCERT 自己對「為何這種攻擊更難被發現」的總結，是最值得�
 如果你想真正把這四十五分鐘做對——裝置代碼流程封鎖並列明例外、同意權限規則寫成文字並由員工認可、登入日誌完成檢視，以及留下的權杖範圍收窄——[我們的中小企業網絡安全實務](/cybersecurity/sme)正是為此範圍的工作而設。我們與你的團隊一起做這次檢視，寫下那一頁政策，並在所發現的問題修復期間留守。交付物是一條員工背得出來的規則，以及每月一次令它持續成立的檢查。
 `,
   },
+  'php2shell-php-inventory-hk-sme-2026': {
+    id: '21',
+    title: 'The PHP You Did Not Know You Ran: HKCERT on PHP2Shell and a 60-Minute Inventory Rule for Hong Kong SMEs',
+    titleZh: '你不知道自己正在運行的 PHP：HKCERT 談 PHP2Shell，以及香港中小企 60 分鐘資產盤點規則',
+    slug: 'php2shell-php-inventory-hk-sme-2026',
+    excerpt:
+      'HKCERT says two critical PHP flaws, CVE-2026-109618 and CVE-2026-109619, are already exploited in the wild — and its bulletin links advisories from F5, Citrix, Palo Alto, Cisco, Juniper, Check Point, QNAP and Synology. The bug is not only in your website. Here is the 60-minute inventory rule that finds the PHP you did not know you ran.',
+    excerptZh:
+      'HKCERT 指兩個嚴重 PHP 漏洞 CVE-2026-109618 與 CVE-2026-109619 已在真實世界被利用，而其公告同時列出 F5、Citrix、Palo Alto、Cisco、Juniper、Check Point、QNAP 與 Synology 的安全通告。漏洞不只在你的網站。以下是可以找出「你不知道自己正在運行的 PHP」的 60 分鐘盤點規則。',
+    category: 'Cybersecurity',
+    coverImage: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1600&q=80',
+    author: 'Celestial Tech Team',
+    authorZh: 'Celestial Tech 團隊',
+    readTime: 8,
+    publishedAt: '2026-12-15T00:00:00Z',
+    sourceUrl: null,
+    sourceName: 'Editorial',
+    content: `## The PHP you did not know you ran
+
+On 22 October 2026 HKCERT published a security bulletin on two critical PHP vulnerabilities, CVE-2026-109618 and CVE-2026-109619, and updated it through 30 October. The sentence in it that decides how you spend this week is four words long: exploited in the wild. A remote attacker can use either bug to execute code on the targeted system, and HKCERT's advice is to patch all affected assets immediately — or, if you cannot, to isolate internet-facing applications from public networks until the fixes are applied and verified.
+
+Most Hong Kong SMEs will read that and check their website. That is the wrong box to check first.
+
+The detail worth stopping on is not the CVE numbers. It is the vendor list HKCERT attached to the bulletin: F5, Citrix, Palo Alto Networks, Cisco, Juniper, Check Point, QNAP, Synology and WordPress all had to publish advisories. Your firewall, your VPN concentrator, your NAS, your backup appliance. The boxes nobody patches, because nobody thinks of them as software.
+
+## What PHP2Shell actually is
+
+PHP is the server-side language sitting underneath most of the web. HKCERT cites publicly available information putting it behind more than 75% of websites worldwide, and VirusTotal's estimate of more than 5.1 million PHP hosts connected to the internet, around 3.8 million of which have at least one open port. It also powers the content management systems small firms actually run: WordPress, Joomla, Drupal.
+
+PHP2Shell is two bugs in one release, both remote code execution, both in the way PHP cleans up after a request.
+
+CVE-2026-109618 is an out-of-memory bug. PHP uses longjmp() to exit the current context when it runs out of memory and abort the request. Some contexts do not account for that, and leave request memory in an uninitialised state before performing an allocation; the cleanup that follows may then read or branch on that memory. Multiple out-of-memory strategies can trigger the condition consistently, and the result is remote code execution.
+
+CVE-2026-109619 is a stale-state bug. PHP keeps global state that temporarily points into request memory. In some scenarios that state is not reset correctly, or is repopulated after being reset, so it refers to memory that has already been freed — and a later request reads or branches on it before it is properly initialised. Again: remote code execution.
+
+> **No stolen password, no phishing email, no staff mistake. A request to a URL, and the attacker is running code on your machine.**
+
+That is why the patch window matters more than the patch. There is no user to train and no message to filter.
+
+## Why your inventory is wrong
+
+HKCERT is unusually direct about this, and it is the part most firms will skip: the potential risks extend beyond conventional web servers. Applications, networking and security appliances, storage systems and monitoring systems used by businesses may also have PHP embedded in their administration interfaces or operational components — and those PHP versions may differ from the ones the operating system shows, creating blind spots in corporate cybersecurity management.
+
+Read that twice. The version your operating system reports is not necessarily the version the appliance's admin interface is running. "We checked the server" is not the check. The check is every box you log into with a browser.
+
+The vendor list is the proof. If nine of the largest networking, security and storage vendors in the world each had to ship an advisory for the same PHP bug, the PHP is not only in your website. It is in the equipment you bought to keep you safe.
+
+And the tail is unsupported. HKCERT's bulletin records that PHP 8.1 and older no longer receive updates from the PHP project. Some distributions and long-term-support vendors backport fixes, so the answer is to ask your vendor — or upgrade to a supported version.
+
+## The threat model in one paragraph
+
+**Adversary.** An automated scanner, not a person. After the vulnerability details were disclosed, multiple cybersecurity organisations detected large-scale scanning and attacks targeting these two CVEs. The exploitation attempt is a request, not a campaign.
+
+**Asset.** Code execution on an internet-facing host, and everything that host can reach: the customer database behind the website, the files on the NAS, the credentials in the admin interface, the network the firewall is supposed to be protecting.
+
+**Vulnerability.** An inventory that stops at the web server. The PHP you did not know you ran is the vulnerability, and the mismatch between what the operating system reports and what the appliance embeds is what keeps it invisible.
+
+**Fix.** One list, one version check, one update, one supplier email, one exposure decision, one log read. Sixty minutes, this week.
+
+## The 60-minute fix
+
+**Ten minutes: write the list of things with a browser login.** Firewall, router, VPN, NAS, backup appliance, monitoring dashboard, CCTV recorder, door access controller, printer, phone system, and the website itself. If you can open it in a browser and type a password, it belongs on the list. This is the step that finds the PHP you did not know you ran.
+
+**Ten minutes: check the version on the hosts you own.** The patched releases are PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35. Anything below those numbers on that branch is affected.
+
+**Ten minutes: update, restart, verify.** HKCERT notes that some Linux distributions, including Ubuntu and SUSE, have already released security updates. On Ubuntu or Debian, \`sudo apt update && sudo apt upgrade\`, then restart the service that uses PHP — \`sudo systemctl restart apache2\` — or reboot the machine, because a patched package that is not running is not a patch. Then verify rather than assume: \`apt list '?installed ?name(^php[0-9.]+$)\`\` and compare the result against the official versions published at https://ubuntu.com/security/notices/USN-8948-1.
+
+**Ten minutes: send the supplier email.** Name each appliance on your list and ask three questions: does it embed PHP, which version, and when will the patch be applied. Ask for it in writing and keep the reply. If you are not the person who administers the box, this email is the entire deliverable.
+
+**Ten minutes: decide what you do about the ones you cannot patch today.** HKCERT's bulletin is clear that if immediate patching is not feasible, you should isolate internet-facing applications from public networks until the security fixes are applied and verified. Its blog adds the option of temporarily taking affected systems offline. And be honest about what a workaround buys you: HKCERT's wording is that only an update is a complete solution, and that interim measures reduce exposure to specific attack paths but do not make an installation safe.
+
+**Ten minutes: read the logs for the thing that already happened.** This is HKCERT's fifth action — review system logs and network traffic for unusual requests, unauthorised code execution or other suspicious activity. If you find something, HKCERT's instruction is to isolate the affected system, preserve the relevant logs and initiate incident response. Do not clean the machine before you have kept the evidence.
+
+If none of the six is yours to do, all six become one email to whoever holds the contract. Ask for the list, the versions, the patch dates and the log review, in writing. The reply is the artefact.
+
+## What is landing right now
+
+The volume is not falling. HKCERT recorded 4,404 security incidents in the third quarter of 2026, up 565 — about 15% — from 3,839 in the same quarter of 2025. Phishing was 2,672 of them, roughly 61%, with botnet incidents at 729 and vulnerable system incidents at 469.
+
+The part that changed is the clock. HKCERT records that security researchers discovered these PHP vulnerabilities using AI as early as August 2026 and reported them to the PHP team, and that after the details were disclosed multiple cybersecurity organisations detected large-scale scanning and attacks against them. Their conclusion is the sentence worth pinning to a wall: AI tools are lowering the technical barriers to vulnerability analysis and proof-of-concept development, attackers can build attack tools more quickly, and the response window between vulnerability disclosure, scanning and attempted exploitation is getting shorter.
+
+Which lands on a specific habit. HKCERT puts it plainly: businesses that previously waited until security updates were released before gradually scheduling patching will face greater risks. The quarterly patching meeting is now a quarterly breach.
+
+That is not comfortable reading when 26% of Hong Kong SMEs report dedicated cybersecurity personnel, according to HKCERT's Hong Kong Cybersecurity Outlook 2026. Most firms reading this have one person doing this part-time, or a provider doing it for them.
+
+## The 30-day plan
+
+**Days 1 to 7.** Write the list and send the email. Every browser login you own, every version you can read, and a written question to every supplier about the appliances you cannot read. Get a reply that names a person and a date. If nothing comes back in a week, escalate to whoever signs the invoice.
+
+**Days 8 to 21.** Patch what you control and verify the version afterwards. For everything else, chase the supplier answer and record the patch date. If a box is internet-facing and unpatched, decide whether it can be isolated — and write down the decision and who made it.
+
+**Days 22 to 30.** Read the logs on every internet-facing host for the last 90 days: unusual requests, unexpected processes, new admin accounts. Then run a twenty-minute session with staff on one rule — a patch request from your provider is normal work, and reporting something odd is never punished. The reports nobody makes are the ones that cost the most.
+
+## The cost
+
+Ten minutes, six times. One list, one version check, one update, one email, one exposure decision, one log read.
+
+The other side of the ledger is code execution on the box that holds your customer data, reached by a request nobody had to be tricked into making, found by a scanner that costs nothing to run. And the version mismatch that hid it from you is the same mismatch that will hide the next one.
+
+## This is a control set, not a programme
+
+Six actions close the PHP2Shell gap. They do not need a security team, a vulnerability management platform or a supplier assessment programme. They need an hour, a list, and one email that gets answered.
+
+What they do not close: a firmware branch your vendor has abandoned, a website plugin that ships its own PHP, an appliance whose admin interface is exposed to the internet because nobody changed the default, or a compromise that already happened. That is the next layer, and the next layer is a programme rather than a control. Start with the list.
+
+If you want the hour done properly — the inventory written, the versions read, the patches applied and verified, the supplier replies chased, and the log review done with someone who knows what an unusual request looks like — [our SME cybersecurity practice](/cybersecurity/sme) is set up for exactly this scope of work. We run the review with your team, write the one-page inventory, and stay while the findings get fixed. The deliverable is a list you can re-read in a year and a monthly check that keeps it true.
+`,
+    contentZh: `## 你不知道自己正在運行的 PHP
+
+2026 年 10 月 22 日，HKCERT 就兩個嚴重 PHP 漏洞 CVE-2026-109618 與 CVE-2026-109619 發表安全公告，並一直更新至 10 月 30 日。當中有一句話短得足以決定你這一週怎樣過：已在真實世界被利用（exploited in the wild）。遠端攻擊者可以利用任何一個漏洞在目標系統上執行程式碼，而 HKCERT 的建議是立即修補所有受影響資產——若無法立即修補，則應把對外的應用程式與公眾網絡隔離，直至安全修補完成並經過驗證。
+
+多數香港中小企看到這裡，會去檢查自己的網站。那是首先不該檢查的盒子。
+
+真正值得停下來的細節不是 CVE 編號，而是 HKCERT 在公告上附上的供應商名單：F5、Citrix、Palo Alto Networks、Cisco、Juniper、Check Point、QNAP、Synology 與 WordPress 全部要發出安全通告。你的防火牆、你的 VPN 集中器、你的 NAS、你的備份裝置。那些沒有人會修補的盒子，因為沒有人當它們是軟件。
+
+## PHP2Shell 究竟是什麼
+
+PHP 是墊在大部分網絡之下的伺服器端語言。HKCERT 引述公開資料指出，全球超過 75% 的網站使用 PHP；VirusTotal 估計全球有超過 510 萬台 PHP 主機連接互聯網，其中約 380 萬台至少有一個開放連接埠。它同時驅動中小企真正在用的內容管理系統：WordPress、Joomla、Drupal。
+
+PHP2Shell 是同一次發佈中的兩個漏洞，兩者都是遠端程式碼執行，兩者都在 PHP 清理請求的過程之中。
+
+CVE-2026-109618 是記憶體不足的問題。PHP 在記憶體耗盡時使用 longjmp() 離開目前的上下文並中止該次請求。部分上下文沒有考慮這個情況，於是在進行配置之前把請求記憶體留在未初始化的狀態；隨後的清理程序便可能讀取或按這塊記憶體分支。多種記憶體不足策略可以穩定觸發這個狀況，結果是遠端程式碼執行。
+
+CVE-2026-109619 是陳舊狀態的問題。PHP 有多項全局狀態會暫時指向請求記憶體。在某些情況下，這些狀態沒有被正確重設，或在重設後又被重新填入，於是它指向已經釋放的記憶體——而之後的請求會在它完全初始化之前讀取或按它分支。同樣是遠端程式碼執行。
+
+> **沒有被盜的密碼，沒有釣魚電郵，沒有員工犯錯。一個指向 URL 的請求，然後攻擊者就在你的機器上執行程式碼。**
+
+這正是為何「修補窗口」比「修補」本身更重要。沒有需要培訓的用戶，也沒有需要過濾的訊息。
+
+## 為何你的資產清單是錯的
+
+HKCERT 在這一點上說得異常直接，而這正是大部分公司會略過的部分：潛在風險不止於傳統網頁伺服器。企業使用的應用程式、網絡與安全設備、儲存系統及監控系統，其管理介面或運作組件之內亦可能嵌入 PHP——而這些 PHP 版本可能與操作系統顯示的版本不同，在企業網絡安全管理上造成盲點。
+
+請讀兩遍。操作系統報出的版本，不一定就是設備管理介面實際運行的版本。「我們檢查過伺服器」並不等於檢查。真正的檢查，是每一個你會用瀏覽器登入的盒子。
+
+供應商名單就是證據。如果全球最大的網絡、安全與儲存供應商之中有九家都要為同一個 PHP 漏洞發出通告，那麼 PHP 就不只在你的網站裡。它在你買回來保護自己的設備裡。
+
+而尾巴那一段已不再受支援。HKCERT 的公告記錄，PHP 8.1 及更早版本已不再由 PHP 項目提供更新。部分發行版與長期支援供應商會回移植修補，所以答案是向你的供應商查詢——或者升級到受支援的版本。
+
+## 一段話的威脅模型
+
+**對手。** 自動掃描器，不是人。漏洞細節公開之後，多家網絡安全機構都偵測到針對這兩個 CVE 的大規模掃描與攻擊。攻擊嘗試是一個請求，不是一場攻勢。
+
+**資產。** 在對外主機上執行程式碼，以及該主機可以觸及的一切：網站背後的客戶資料庫、NAS 上的檔案、管理介面裡的憑證，以及防火牆本應保護的網絡。
+
+**漏洞。** 一份止於網頁伺服器的資產清單。你不知道自己正在運行的 PHP 就是漏洞，而操作系統所報版本與設備內嵌版本之間的落差，正是令它隱形的原因。
+
+**補救。** 一份清單、一次版本檢查、一次更新、一封供應商電郵、一個暴露決定、一次日誌檢視。六十分鐘，這一週。
+
+## 60 分鐘補救
+
+**十分鐘：寫下所有有瀏覽器登入的東西。** 防火牆、路由器、VPN、NAS、備份裝置、監控儀表板、CCTV 錄影機、門禁控制器、打印機、電話系統，以及網站本身。只要你能在瀏覽器打開它並輸入密碼，它就該在清單上。這一步找出你不知道自己正在運行的 PHP。
+
+**十分鐘：檢查你自己管理的主機版本。** 已修補的版本是 PHP 8.5.12、8.4.27、8.3.36 與 8.2.35。同一分支上低於這些數字的版本都受影響。
+
+**十分鐘：更新、重啟、驗證。** HKCERT 指出部分 Linux 發行版（包括 Ubuntu 與 SUSE）已發布安全更新。在 Ubuntu 或 Debian 上執行 \`sudo apt update && sudo apt upgrade\`，然後重啟使用 PHP 的服務——\`sudo systemctl restart apache2\`——或者直接重啟機器，因為已修補但沒有在運行的套件不算修補。之後要驗證而不是假設：執行 \`apt list '?installed ?name(^php[0-9.]+$)\`\`，並把結果與 https://ubuntu.com/security/notices/USN-8948-1 公布的官方版本比對。
+
+**十分鐘：發出供應商電郵。** 逐一點名清單上的設備，問三條問題：它是否嵌入 PHP、是哪一個版本、修補何時會套用。要求書面回覆並保留。如果管理該盒子的人不是你，這封電郵就是整項交付。
+
+**十分鐘：決定那些今天補不了的怎麼辦。** HKCERT 的公告說得很清楚：若無法立即修補，應把對外的應用程式與公眾網絡隔離，直至安全修補完成並經過驗證。其博客另外提出可暫時把受影響系統下線。也要誠實面對權宜之計能買到什麼：HKCERT 的措辭是只有更新才是完整解決方案，而臨時措施只降低特定攻擊路徑的暴露，並不能令安裝變得安全。
+
+**十分鐘：讀日誌，找那件已經發生的事。** 這是 HKCERT 的第五項行動——檢視系統日誌與網絡流量，找出異常請求、未經授權的程式碼執行或其他可疑活動。若發現可疑情況，HKCERT 的指示是隔離受影響系統、保留相關日誌並啟動事故應變。在保存證據之前不要清理機器。
+
+如果這六項沒有一項由你執行，六項就會變成一封寫給持有合約那一方的電郵。書面要求清單、版本、修補日期與日誌檢視。回覆就是交付物。
+
+## 當前正在發生什麼
+
+數量沒有下降。HKCERT 記錄 2026 年第三季有 4,404 宗網絡安全事故，比 2025 年同期的 3,839 宗增加 565 宗，約 15%。當中釣魚 2,672 宗，約 61%，殭屍網絡事故 729 宗，漏洞系統事故 469 宗。
+
+真正改變的是時鐘。HKCERT 記錄，安全研究人員早在 2026 年 8 月已利用 AI 發現這些 PHP 漏洞並向 PHP 團隊報告；細節公開之後，多家網絡安全機構偵測到針對這些漏洞的大規模掃描與攻擊。他們的結論是值得釘在牆上的一句：AI 工具正在降低漏洞分析與概念驗證開發的技術門檻，攻擊者可以更快建立攻擊工具，而漏洞披露、掃描與嘗試利用之間的應變窗口正在縮短。
+
+這句話落到一個具體習慣上。HKCERT 說得很白：以往等待安全更新發布後才逐步安排修補的企業，將面對更大風險。季度修補會議，現在等於季度入侵。
+
+根據 HKCERT《香港網絡安全展望 2026》，只有 26% 的香港中小企有專責網絡安全人員，讀到這裡並不好受。正在讀這篇文章的大部分公司，只有一個兼職做這件事的人，或者一個代做的供應商。
+
+## 30 日計劃
+
+**第 1 至 7 日。** 寫清單、發電郵。每一個你擁有的瀏覽器登入、每一個你能讀到的版本，以及一封寫給每位供應商、關於你讀不到的設備的書面問題。要一個點名某人與日期的回覆。一週內沒有回音，就升級到簽署發票的那一位。
+
+**第 8 至 21 日。** 修補你能控制的東西，之後驗證版本。其餘的追供應商回覆並記錄修補日期。若某個盒子對外開放又未修補，決定能否隔離——並把決定與作出決定的人寫下來。
+
+**第 22 至 30 日。** 檢視每台對外主機過去 90 日的日誌：異常請求、預期之外的程序、新增的管理員帳戶。然後用二十分鐘與員工講一條規則——供應商提出修補要求是正常工作，而報告異常永遠不會被追究。沒有人報告的那些，才是最昂貴的。
+
+## 代價
+
+十分鐘，乘六次。一份清單、一次版本檢查、一次更新、一封電郵、一個暴露決定、一次日誌檢視。
+
+帳的另一邊，是在存放你客戶資料的盒子上執行程式碼——由一個沒有人需要被誘騙的請求達成，由一個零成本運行的掃描器發現。而令它對你隱形的那個版本落差，將會用同一個方式隱藏下一個漏洞。
+
+## 這是控制項，不是計劃
+
+六項行動可以補上 PHP2Shell 的缺口。它們不需要安全團隊、不需要漏洞管理平台，也不需要供應商評審計劃。它們需要一個小時、一份清單，以及一封會得到回覆的電郵。
+
+它們補不了的：一條供應商已放棄的韌體分支、一個自帶 PHP 的網站外掛、一台因為沒有人改預設值而把管理介面暴露在互聯網上的設備，或一場已經發生的事故。那是下一層，而下一層是計劃，不是控制項。先做清單。
+
+如果你想真正把這一小時做對——盤點寫成文字、版本讀出來、修補套用並驗證、供應商回覆追到，以及由一個看得出異常請求的人完成日誌檢視——[我們的中小企業網絡安全實務](/cybersecurity/sme)正是為此範圍的工作而設。我們與你的團隊一起做這次檢視，寫下那一頁盤點，並在所發現的問題修復期間留守。交付物是一份你一年後仍能重讀的清單，以及每月一次令它持續成立的檢查。
+`,
+  },
 }
 
 /**
