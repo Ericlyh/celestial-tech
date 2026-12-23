@@ -4002,6 +4002,194 @@ HKCERT 在這一點上說得異常直接，而這正是大部分公司會略過�
 如果你想真正把這一小時做對——盤點寫成文字、版本讀出來、修補套用並驗證、供應商回覆追到，以及由一個看得出異常請求的人完成日誌檢視——[我們的中小企業網絡安全實務](/cybersecurity/sme)正是為此範圍的工作而設。我們與你的團隊一起做這次檢視，寫下那一頁盤點，並在所發現的問題修復期間留守。交付物是一份你一年後仍能重讀的清單，以及每月一次令它持續成立的檢查。
 `,
   },
+  'sonicwall-sma1000-console-auth-bypass-hk-sme-2026': {
+    id: '22',
+    title: 'The Door Behind the VPN: SonicWall SMA1000 Authentication Bypass and a 20-Minute Check for Hong Kong SMEs',
+    titleZh: 'VPN 後面的那道門：SonicWall SMA1000 認證繞過漏洞，以及香港中小企的 20 分鐘檢查',
+    slug: 'sonicwall-sma1000-console-auth-bypass-hk-sme-2026',
+    excerpt:
+      'HKCERT published a SonicWall SMA1000 bulletin on 21 December 2026: an authentication bypass in the management console REST API, already being exploited, letting a remote attacker read the appliance configuration and change security-relevant settings. Here is the 20-minute check that answers whether your console is reachable from the internet.',
+    excerptZh:
+      'HKCERT 於 2026 年 12 月 21 日發布 SonicWall SMA1000 公告：管理主控台 REST API 存在認證繞過漏洞，且已被利用，遠端攻擊者可讀取設備設定並更改與安全相關的設定。以下是 20 分鐘檢查，用來回答你的管理主控台是否可從互聯網直接連到。',
+    category: 'Cybersecurity',
+    coverImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=80',
+    author: 'Celestial Tech Team',
+    authorZh: 'Celestial Tech 團隊',
+    readTime: 6,
+    publishedAt: '2026-12-24T00:00:00Z',
+    sourceUrl: null,
+    sourceName: 'Editorial',
+    content: `## The door behind the VPN
+
+On 21 December 2026 HKCERT published a security bulletin on the SonicWall SMA1000 Series. The headline rating is Medium Risk, the type is Operating Systems - Networks OS, and the one-line summary is that a remote attacker could exploit the vulnerability to trigger a security restriction bypass on the targeted system.
+
+The sentence that decides how you spend this week sits in the note underneath it: CVE-2026-152654 is being scattered exploited.
+
+The bug is not in the VPN tunnel. It is in the management console — the admin interface your IT provider logs into to change settings. HKCERT's description is exact: the management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings.
+
+No password. No phishing email. No staff mistake. Reach the interface, and the authentication is gone.
+
+## What the attacker gets
+
+Three things, in the order HKCERT lists them.
+
+**The configuration.** The whole appliance configuration, readable. That is your VPN users, your network routes, your firewall rules, your DNS settings, and whatever credentials the box is holding.
+
+**The settings.** Not only read — change. HKCERT's wording is that the attacker can read the appliance configuration, including can change security-relevant settings. A firewall whose security-relevant settings are set by someone else is not a firewall.
+
+**The operating system.** On appliances where SSH is reachable, HKCERT says the attacker may be able to take control of the underlying operating system. That is the appliance itself, running whatever the attacker puts on it.
+
+> **The VPN is the thing you bought to let your staff in. This bug is the thing that lets everyone else in.**
+
+## The numbers that decide your week
+
+HKCERT lists the affected hardware and the affected firmware, and both lists are short:
+
+- **Models:** SMA1000 — 6210, 7210, 8200v
+- **Firmware:** 12.4.3-03670 (platform-hotfix) and older versions
+
+If your appliance is on that list and your firmware is at or below that build, the console is bypassable today.
+
+The fix path HKCERT gives is one line: apply the fixes issued by the vendor, at https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024. The bulletin does not name a patched build number, so the honest instruction is the one HKCERT gives — get the vendor's fix, then read the version back off the appliance rather than assuming the update took.
+
+## Why "Medium Risk" is the wrong number to plan around
+
+The rating is Medium, and HKCERT explains it by naming the condition the attacker has to meet: they have to be able to reach the management interface. That is a real condition. It is also a condition most small firms have already met without ever deciding to.
+
+An SSL VPN appliance is built to be reached from the internet — that is its job. The management console usually lives on the same box, on the same interface, and in a lot of installations it answers on the same public address because nobody separated the two. Add a provider who opened the console to the internet years ago so they could administer it from home, and the condition is satisfied permanently.
+
+So the risk rating is medium and the exposure is binary. Either your management interface answers a request from the open internet, or it does not. This is not a probability you manage. It is a question you answer.
+
+## The threat model in one paragraph
+
+**Adversary.** An automated scanner, not a person. HKCERT tags this bulletin Scattered Exploit, and the note says the CVE is being scattered exploited — this is not aimed at anyone in particular, and the attacker does not need to know your name.
+
+**Asset.** The VPN appliance, and through it the internal network it was bought to protect: file servers, accounting systems, the customer database, the machines holding your client records.
+
+**Vulnerability.** A management console reachable from the internet on firmware at or below 12.4.3-03670, plus — on some boxes — SSH left reachable on the same interface.
+
+**Fix.** One question answered, one firmware updated, one exposure decision, one log read. Twenty minutes.
+
+## The 20-minute check
+
+**Four minutes: find out whether you own one.** The affected models are SMA1000 6210, 7210 and 8200v. If your remote access runs on a different SonicWall series, or another vendor entirely, this bulletin is not your problem and you have spent four minutes finding that out. Keep the habit for the next one.
+
+**Four minutes: read the firmware version off the appliance.** Log into the console and read the version. 12.4.3-03670 and older is affected. Write the number down — you will need it in the email.
+
+**Four minutes: answer the one question.** From a network outside your office — a phone on mobile data is enough — try to reach the management interface on your appliance's public address. If it loads a login page, the condition HKCERT names is satisfied and the authentication bypass is reachable. If it does not load, the bug is still in the firmware, but the attacker cannot use it from where the scanner sits.
+
+**Four minutes: update the firmware.** Apply the vendor fix from SNWLID-2026-0024. Then read the version again. A patched image that did not boot is not a patch, and the second read is what proves it.
+
+**Four minutes: read the logs.** Look for what follows a console compromise: new or changed admin accounts, configuration changes nobody made, VPN users added, firewall rules edited, unexpected outbound connections. If you find any, stop — isolate the appliance, keep the logs exactly as they are, and get incident response started before you clean anything.
+
+If none of those five is yours to do, all five become one email to whoever holds the contract. Ask for the model, the firmware version, whether the management interface is reachable from the internet, and the date the patch will be applied. Ask for it in writing and keep the reply.
+
+## If the answer is bad
+
+If the console answers from the internet and the firmware is old, the order matters: restrict access to the management interface first, patch second, review third. Restricting takes minutes and closes the condition HKCERT names. Patching takes longer and needs a maintenance window. Reviewing the logs is how you find out whether the window has already closed on you.
+
+Restricting is not a fix. It is the thing you do while you arrange the fix — stop the internet reaching the interface that was never meant to be public, then close the bug underneath it.
+
+## The habit this builds
+
+The reason this bulletin is worth twenty minutes is not SonicWall. It is that a management console exposed to the internet is the same finding on the next appliance, and the one after that. Once a year, ask the question about every box you log into with a browser: from outside the office, can I reach this? The answer should be no for everything that is not a website.
+
+That is one question, once a year, across a list you already have.
+
+## This is a control, not a programme
+
+Five actions close this gap. They do not need a security team, a vulnerability management platform or a supplier assessment programme. They need twenty minutes and one email that gets answered.
+
+What they do not close: a provider who administers your appliances and will not answer the email, a firmware branch your vendor has abandoned, or a compromise that already happened. That is the next layer, and the next layer is a programme rather than a control. Start with the question.
+
+If you want the twenty minutes done properly — the model and firmware read, the exposure question answered from outside your network, the patch applied and verified, and the logs reviewed by someone who knows what a changed admin account looks like — [our SME cybersecurity practice](/cybersecurity/sme) is set up for exactly this scope of work. We run the review with your team, write the one-page finding, and stay while it gets fixed. The deliverable is an answer you can re-read in a year and a monthly check that keeps it true.
+`,
+    contentZh: `## VPN 後面的那道門
+
+2026 年 12 月 21 日，HKCERT 就 SonicWall SMA1000 系列發布安全公告。標題風險評級為「中風險」，類型是「Operating Systems - Networks OS」，一句話摘要指出：遠端攻擊者可利用此漏洞在目標系統上觸發安全限制繞過。
+
+決定你這一週如何安排的那句話，在摘要下方的備註裡：CVE-2026-152654 正在被零散利用（scattered exploited）。
+
+漏洞不在 VPN 隧道，而在管理主控台——你的 IT 供應商登入去改設定的那個管理介面。HKCERT 的描述很精確：運行韌體版本 12.4.x 的 SonicWall SMA 1000 系列設備，其管理主控台 REST API 存在認證繞過漏洞。能夠接觸到管理介面的遠端、未經認證攻擊者，可以讀取設備設定，包括更改與安全相關的設定。
+
+不需要密碼。不需要釣魚郵件。不需要員工犯錯。接觸到介面，認證就沒有了。
+
+## 攻擊者得到什麼
+
+三樣東西，按 HKCERT 列出的次序。
+
+**設定。** 整份設備設定都可以讀取。那包括你的 VPN 使用者、網絡路由、防火牆規則、DNS 設定，以及該盒子所持有的任何憑證。
+
+**更改的能力。** 不只是讀，還可以改。HKCERT 的用語是：攻擊者可以讀取設備設定，包括更改與安全相關的設定。一台「與安全相關的設定」由別人決定的防火牆，就不是防火牆。
+
+**作業系統。** 在 SSH 可以連到的設備上，HKCERT 表示攻擊者可能可以取得底層作業系統的控制權。那就是設備本身，運行攻擊者放上去的東西。
+
+> **VPN 是你買來讓員工進入的東西。這個漏洞是讓其他所有人進入的東西。**
+
+## 決定你這一週的數字
+
+HKCERT 列出的受影響硬件與受影響韌體，兩張清單都很短：
+
+- **型號：** SMA1000 — 6210、7210、8200v
+- **韌體：** 12.4.3-03670（platform-hotfix）及更舊版本
+
+如果你的設備在這張清單上，而韌體是該版本或更舊，主控台今天就可以被繞過。
+
+HKCERT 給出的修復路徑只有一行：套用供應商發布的修正，https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024 。公告沒有寫出修補後的版本號，所以誠實的指示就是 HKCERT 給的那一句——取得供應商的修正，然後回到設備上把版本讀出來，而不是假設更新已經生效。
+
+## 為什麼「中風險」不是用來做計劃的數字
+
+評級是中風險，而 HKCERT 的解釋是指出攻擊者必須滿足的條件：他要能夠接觸到管理介面。這是真實的條件，也是大部分小企業在不知不覺間已經滿足的條件。
+
+SSL VPN 設備本來就是要從互聯網連到的——這就是它的工作。管理主控台通常在同一台盒子上、同一個介面上，而在很多安裝裡，它在同一個公眾 IP 位址上回應，因為從來沒有人把兩者分開。再加上一個多年前為了在家管理而把主控台開放到互聯網的供應商，這個條件就永久成立。
+
+所以風險評級是中，暴露與否卻是二元的。你的管理介面要麼回應來自開放互聯網的請求，要麼不回應。這不是你管理的機率，而是你回答的問題。
+
+## 一段話的威脅模型
+
+**對手。** 自動掃描器，不是人。HKCERT 為這份公告標籤為 Scattered Exploit，備註也寫明該 CVE 正在被零散利用——這不是針對任何特定目標，攻擊者也不需要知道你的名字。
+
+**資產。** VPN 設備，以及經由它、它本來要保護的內部網絡：檔案伺服器、會計系統、客戶資料庫、存放客戶紀錄的機器。
+
+**漏洞。** 韌體在 12.4.3-03670 或更舊、且管理主控台可從互聯網連到；部分盒子上還加上同一介面上可連的 SSH。
+
+**修法。** 回答一個問題、更新一次韌體、做一個暴露決定、讀一次日誌。二十分鐘。
+
+## 20 分鐘檢查
+
+**四分鐘：確認你是否擁有其中一台。** 受影響型號是 SMA1000 6210、7210 和 8200v。如果你的遠端存取用的是 SonicWall 其他系列，或是另一家供應商的產品，這份公告與你無關，你用了四分鐘就知道。下一份公告也保留這個習慣。
+
+**四分鐘：在設備上讀出韌體版本。** 登入主控台，讀版本。12.4.3-03670 及更舊版本受影響。把號碼寫下來——寫郵件時會用到。
+
+**四分鐘：回答那一個問題。** 在辦公室以外的網絡——用手機流動數據就夠——嘗試連到設備公眾位址上的管理介面。如果它載入登入頁，HKCERT 指出的條件就成立，認證繞過是可以被利用的。如果沒有載入，漏洞仍在韌體裡，但攻擊者無法從掃描器所在的位置使用它。
+
+**四分鐘：更新韌體。** 套用 SNWLID-2026-0024 的供應商修正。然後再讀一次版本。已修補但沒有啟動的映像不算修補，第二次讀取才是證明。
+
+**四分鐘：讀日誌。** 找主控台被入侵之後會出現的東西：新增或被更改的管理員帳戶、沒有人做過的設定變更、新增的 VPN 使用者、被修改的防火牆規則、異常的對外連線。如果找到任何一項，停下來——隔離設備，保持日誌原狀，在清理任何東西之前先啟動事故應變。
+
+如果這五項沒有一項是你能做的，五項就變成一封寫給持有合約的人的郵件。問型號、韌體版本、管理介面是否可從互聯網連到，以及修補會在哪一天套用。用書面問，並保留回覆。
+
+## 如果答案是壞的
+
+如果主控台從互聯網可以連到而韌體是舊的，次序很重要：先限制管理介面的存取，第二步修補，第三步檢視。限制只需幾分鐘，而且直接關掉 HKCERT 指出的那個條件。修補需要較長時間和一個維護窗口。檢視日誌，則是讓你知道窗口是否已經對你關上了。
+
+限制不是修復。它是你安排修復期間做的事——先讓互聯網碰不到那個本來就不該公開的介面，再把底下的漏洞補上。
+
+## 這次建立起來的習慣
+
+這份公告值得花二十分鐘，原因不是 SonicWall。而是「管理主控台暴露在互聯網上」在下一台設備、再下一台設備上，都會是同一個發現。每年一次，對每一台你會用瀏覽器登入的盒子問這個問題：在辦公室外面，我連得到它嗎？除了網站以外，答案都應該是否定的。
+
+那是一年一次的一個問題，套在一份你已經有的清單上。
+
+## 這是控制項，不是計劃
+
+五項行動可以補上這個缺口。它們不需要安全團隊、不需要漏洞管理平台，也不需要供應商評審計劃。它們需要二十分鐘，以及一封會得到回覆的郵件。
+
+它們補不了的：一個幫你管理設備卻不回郵件的供應商、一條供應商已放棄的韌體分支，或一場已經發生的事故。那是下一層，而下一層是計劃，不是控制項。先問那個問題。
+
+如果你想真正把這二十分鐘做對——讀出型號與韌體、在你的網絡以外回答暴露問題、套用並驗證修補，以及由一個看得出「被更改的管理員帳戶」是什麼的人完成日誌檢視——[我們的中小企業網絡安全實務](/cybersecurity/sme)正是為此範圍的工作而設。我們與你的團隊一起做這次檢視，寫下那一頁發現，並在問題修復期間留守。交付物是一個你一年後仍能重讀的答案，以及每月一次令它持續成立的檢查。
+`,
+  },
 }
 
 /**

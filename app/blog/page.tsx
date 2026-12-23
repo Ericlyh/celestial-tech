@@ -532,6 +532,22 @@ export default function BlogPage() {
           readTime: 8,
           publishedAt: '2026-12-15T00:00:00Z',
         },
+        {
+          id: '22',
+          title: 'The Door Behind the VPN: SonicWall SMA1000 Authentication Bypass and a 20-Minute Check for Hong Kong SMEs',
+          titleZh: 'VPN 後面的那道門：SonicWall SMA1000 認證繞過漏洞，以及香港中小企的 20 分鐘檢查',
+          slug: 'sonicwall-sma1000-console-auth-bypass-hk-sme-2026',
+          excerpt:
+            'HKCERT published a SonicWall SMA1000 bulletin on 21 December 2026: an authentication bypass in the management console REST API, already being exploited, letting a remote attacker read the appliance configuration and change security-relevant settings. Here is the 20-minute check that answers whether your console is reachable from the internet.',
+          excerptZh:
+            'HKCERT 於 2026 年 12 月 21 日發布 SonicWall SMA1000 公告：管理主控台 REST API 存在認證繞過漏洞，且已被利用，遠端攻擊者可讀取設備設定並更改與安全相關的設定。以下是 20 分鐘檢查，用來回答你的管理主控台是否可從互聯網直接連到。',
+          category: 'Cybersecurity',
+          authorZh: 'Celestial Tech 團隊',
+          coverImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=80',
+          author: 'Celestial Tech Team',
+          readTime: 6,
+          publishedAt: '2026-12-24T00:00:00Z',
+        },
       ] as Post[]).sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
       ),
