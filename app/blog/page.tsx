@@ -548,6 +548,22 @@ export default function BlogPage() {
           readTime: 6,
           publishedAt: '2026-12-24T00:00:00Z',
         },
+        {
+          id: '23',
+          title: 'No Passwords, No Cards, 33,054 Names: How a Hong Kong E-Commerce Breach Became Six Fraud Cases',
+          titleZh: '沒有密碼、沒有卡號，只有 33,054 個名字：香港電商資料外洩如何變成六宗騙案',
+          slug: 'ecommerce-breach-customer-service-fraud-hk-sme-2026',
+          excerpt:
+            'HKCERT\'s Q3 2026 review records a Hong Kong e-commerce platform that discovered a breach on 24 August 2026: 33,054 individuals might be affected, but no passwords, card numbers or bank details were taken. Within one week the police received six customer-service impersonation cases costing more than HK$300,000. Here is why the data that leaked was enough, and the free scan that is open to Hong Kong SMEs right now.',
+          excerptZh:
+            'HKCERT 的 2026 年第三季報告記錄了一宗香港電商平台在 2026 年 8 月 24 日發現的資料外洩：初步資料顯示 33,054 人可能受影響，但外洩的並非密碼、卡號或銀行戶口資料。事後一星期內，警方接獲六宗假冒客服騙案，損失超過港幣 30 萬元。以下說明為何外洩的資料已經足夠，以及現時開放予香港中小企申請的免費掃描。',
+          category: 'Cybersecurity',
+          authorZh: 'Celestial Tech 團隊',
+          coverImage: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1600&q=80',
+          author: 'Celestial Tech Team',
+          readTime: 8,
+          publishedAt: '2026-12-28T00:00:00Z',
+        },
       ] as Post[]).sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
       ),

@@ -1,0 +1,120 @@
+# No Passwords, No Cards, 33,054 Names: How a Hong Kong E-Commerce Breach Became Six Fraud Cases
+
+**Category:** Cybersecurity
+**Author:** Celestial Tech Team
+**Published:** 2026-12-28
+**Read time:** 8 minutes
+**Slug:** ecommerce-breach-customer-service-fraud-hk-sme-2026
+
+---
+
+> Bilingual excerpt (en): HKCERT's Q3 2026 review records a Hong Kong e-commerce platform that discovered a breach on 24 August 2026: 33,054 individuals might be affected, but no passwords, card numbers or bank details were taken. Within one week the police received six customer-service impersonation cases costing more than HK$300,000. Here is why the data that leaked was enough, and the free scan that is open to Hong Kong SMEs right now.
+
+> 雙語摘要（繁體中文）：HKCERT 的 2026 年第三季報告記錄了一宗香港電商平台在 2026 年 8 月 24 日發現的資料外洩：初步資料顯示 33,054 人可能受影響，但外洩的並非密碼、卡號或銀行戶口資料。事後一星期內，警方接獲六宗假冒客服騙案，損失超過港幣 30 萬元。以下說明為何外洩的資料已經足夠，以及現時開放予香港中小企申請的免費掃描。
+
+---
+
+This page is the source-of-truth archive for the post published at `/blog/ecommerce-breach-customer-service-fraud-hk-sme-2026`. The rendered HTML is generated from the STATIC_POSTS entry in `app/blog/[slug]/page.tsx` (which also carries the zh-Hant `contentZh`). This MDX file exists so the post has a discoverable source artefact under `app/blog/<slug>/page.mdx` per the OOP-6123 pipeline contract.
+
+The figures cited are taken from one HKCERT page (https://www.hkcert.org/blog/hkcert-security-incident-statistics-and-cybersecurity-trends-in-hong-kong-for-q3-2026), fetched and read on 2026-12-28, and from the HKCERT programme page for the Community AI Security Scanning Programme, fetched and read the same day. Every figure is attributed in the body text.
+
+---
+
+## The breach that leaked nothing you would call sensitive
+
+On 24 August 2026 a Hong Kong e-commerce platform discovered that its systems had been attacked and that someone had gained unauthorised access to data. HKCERT's review of Hong Kong's security incidents for the third quarter of 2026, published on 5 November, records what the preliminary information said: 33,054 individuals might be affected.
+
+The list of what was taken is the part worth reading twice. Names. Addresses. Email addresses. Telephone numbers. Order information.
+
+And what was not taken: login passwords, credit-card details, bank-account information.
+
+If you run the risk assessment the way most small firms run it, that is a reassuring list. No credentials. No money. A contact list.
+
+The platform's own response fits the same reading. It isolated the relevant systems, replaced affected account credentials, and strengthened access controls and anomaly monitoring.
+
+## What happened in the following week
+
+Within one week, the police received six related cases. In each one a fraudster contacted a customer of that platform and impersonated customer service. HKCERT records the pretexts they used: a request for a deposit, a lost parcel, a refund.
+
+The losses came to more than HK$300,000.
+
+Nobody needed a password. Nobody needed a card number. The fraudster needed to know that a parcel existed, what was in it, and what the customer was called — and then to sound like the shop.
+
+> **The data that leaked was not the data that cost the money. It was the data that made the caller believable.**
+
+## Why the pretext worked
+
+Consider what a customer normally uses to decide whether a caller is genuine. Do they know my name? Do they know my order? Are they calling about the thing I actually bought?
+
+Every one of those checks is answered correctly by a fraudster holding an order record. The verification method the customer trusts is the exact method the breach hands to the attacker. That is not a customer failing to be careful. It is a business handing out the evidence its customers use to trust it.
+
+That is the part of a data breach a notification letter does not describe. The letter says what was taken. It does not say what the taking is for.
+
+## The numbers around it
+
+The case sits inside a quarter that got worse. HKCERT recorded 4,404 security incidents in the third quarter of 2026, an increase of 565 incidents, or about 15%, from 3,839 in the same period of 2025.
+
+Phishing remained the largest category, with 2,672 cases, about 61% of all incidents. Botnet incidents totalled 729, about 17%. Vulnerable System incidents totalled 469, about 11%.
+
+Read the third number with the e-commerce case in mind. 469 incidents in one quarter where the finding was a system with a weakness in it. That is the category the platform was in before 24 August.
+
+## What HKCERT tells your customers to do
+
+HKCERT's review sets out the response measures that match this attack trend, and they are worth repeating to your customers in your own words, because most of them will not read the report.
+
+- Do not trust a caller solely because they know your name, your order details or some of your personal information.
+- If you receive a suspicious call or message, find the official contact details yourself and call back. Do not use the phone number or the link the caller gave you.
+- Do not follow instructions from an unknown caller: screen sharing, entering credentials, approving a multi-factor authentication prompt, installing remote-control software, or making a transfer.
+
+The second one is the useful one. A customer who calls back on a number they looked up themselves cannot be talked out of their money by someone who already knows their order.
+
+## The mirror image, which is yours
+
+Everything above is advice for the customer. The business-side version is shorter and harder.
+
+If your customers were ever told that their names, addresses, emails, phone numbers and order histories might have been exposed, then every future contact from your shop arrives pre-suspicious. Your genuine customer-service call now competes with a fraudster holding the same information. You do not get that trust back by sending a notification email.
+
+So the control is upstream: do not have the breach. And the question is narrow. Which of your internet-facing systems holds customer personal data, and when was it last checked by someone who was not the person who built it?
+
+## The scan that is currently free
+
+That question has an answer in Hong Kong right now, and it costs nothing.
+
+The Community AI Security Scanning Programme, jointly launched by the Digital Policy Office and HKCERT, has been open for application since 1 December 2026. It offers eligible SMEs and non-governmental organisations a free, one-off AI-powered security scan to identify system vulnerabilities at an early stage.
+
+Who it is for: organisations that handle large volumes of personal data through internet-facing systems in their day-to-day operations. The focus is high-risk, internet-facing systems that handle personal data — websites, application programming interfaces, and systems accessible through mobile applications.
+
+The definition of an SME here is specific. A manufacturing business employing fewer than 100 people, or a non-manufacturing business employing fewer than 50. Eligible NGOs must be charitable institutions or trusts of a public character exempt from tax under Section 88 of the Inland Revenue Ordinance.
+
+What is excluded from scope is worth reading before you apply: third-party services you are not authorised to test, such as social media pages and bank or payment gateway pages, plus internal networks and test environments.
+
+The shape of the programme is three steps. A designated service provider arranges an initial AI-powered scan. You use the results and the remediation recommendations to prioritise what to fix. Once the vulnerabilities are remediated, a follow-up scan verifies whether they were properly resolved.
+
+The application is an online form; on submission you get an application ID and an acknowledgement email. HKCERT then conducts a preliminary eligibility review. If you pass, you are invited to sign the Participation Agreement in person at the HKPC office, and that agreement must be signed on site — not printed and signed in advance.
+
+Bring a company stamp, a copy of a valid Business Registration Certificate, MPF supporting documents issued within the past three months showing your organisation's name and number of employees, the HKID card or passport of the signatory, and a copy of the Annual Return (Form NAR1) or Form 1(a) or 1(c) for verification of the signatory. You may mask personal information that is not needed for eligibility — ID numbers, addresses, salaries — but the company name, the Business Registration number, the employee count and the document issue date must stay visible.
+
+One rule catches people out. Applications must be submitted by the organisation itself. Applications submitted by third parties, consultants or intermediaries on your behalf will not be accepted.
+
+Questions go to HKCERT on 2788 5868, 9:00 am to 12:00 noon and 2:00 pm to 5:00 pm. The programme is open now, and HKCERT's advice is to apply as early as possible.
+
+## What the scan does not do
+
+It finds vulnerabilities. It does not fix them, and it does not tell you which of your systems a customer would miss if it went down. The scanning scope depends on the systems you declare, so an incomplete declaration produces an incomplete answer.
+
+Reports are restricted to representatives you designate and are transmitted over protected channels, and HKCERT says the programme team will not disclose an organisation's vulnerability report to regulators or third parties unless required by law. But the remediation after the report is yours to fund and yours to schedule.
+
+That last part is the real cost of the programme, and it is the part worth planning for before you apply.
+
+## Two questions for this week
+
+1. **Which internet-facing systems do we run that hold customer personal data, and when did anyone outside the build check them?** Write the list. If the honest answer is never, the scan exists for exactly that.
+2. **If a customer calls us about an order, how do we verify them — and if we call them, how do they verify us?** If the answer is that we ask for the order number, that is the same check the fraudster passes.
+
+## The habit this builds
+
+The e-commerce platform did the right things afterwards. It isolated the systems, replaced credentials, strengthened access controls and anomaly monitoring. It still cost its customers more than HK$300,000 in the following week, because the information that leaked was enough to make a stranger sound like the shop.
+
+A scan is the cheapest of the available answers, and for now it is free. The expensive ones are a breach notification and a fraud wave you did not plan for.
+
+If you want the inventory done properly — the internet-facing systems listed, the personal data each one holds written down, the exposure checked from outside your network, and the findings turned into a one-page list you can work through — [our SME cybersecurity practice](/cybersecurity/sme) is set up for exactly this scope of work. We do the review with your team, write the finding, and stay while it gets fixed. The deliverable is a list you can re-read in a year and a monthly check that keeps it true.
